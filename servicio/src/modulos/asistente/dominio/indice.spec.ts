@@ -25,28 +25,28 @@ describe('construirIndice (CAS8)', () => {
     expect(construirIndice([])).toEqual({ entradas: [], recortado: false, total: 0 });
   });
 
-  it('CAS8 — Un índice demasiado grande se recorta a los primeros 60 casos', () => {
-    const indice = construirIndice(casos(70));
+  it('CAS8 — Un índice demasiado grande se recorta a los primeros 300 casos', () => {
+    const indice = construirIndice(casos(310));
 
     expect(indice.entradas).toHaveLength(MAX_CASOS_INDICE);
     expect(indice.entradas[0]?.titulo).toBe('Caso 001');
-    expect(indice.entradas[59]?.titulo).toBe('Caso 060');
-    expect(indice).toMatchObject({ recortado: true, total: 70 });
+    expect(indice.entradas[299]?.titulo).toBe('Caso 300');
+    expect(indice).toMatchObject({ recortado: true, total: 310 });
   });
 
-  it('CAS8 — Un índice con exactamente 60 casos no se recorta', () => {
-    expect(construirIndice(casos(60))).toMatchObject({ recortado: false, total: 60 });
+  it('CAS8 — Un índice con exactamente 300 casos no se recorta', () => {
+    expect(construirIndice(casos(300))).toMatchObject({ recortado: false, total: 300 });
   });
 
-  it('CAS8 — Un índice que pasa de 6.000 caracteres se recorta por caracteres antes que por cantidad', () => {
-    const largos = casos(40, 'x'.repeat(190));
+  it('CAS8 — Un índice que pasa de 30.000 caracteres se recorta por caracteres antes que por cantidad', () => {
+    const largos = casos(200, 'x'.repeat(190));
 
     const indice = construirIndice(largos);
     const texto = indice.entradas.map(lineaDeIndice).join('\n');
 
     expect(indice.recortado).toBe(true);
-    expect(indice.entradas.length).toBeLessThan(40);
+    expect(indice.entradas.length).toBeLessThan(200);
     expect(texto.length).toBeLessThanOrEqual(MAX_CARACTERES_INDICE);
-    expect(indice.total).toBe(40);
+    expect(indice.total).toBe(200);
   });
 });

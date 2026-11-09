@@ -24,7 +24,7 @@ export interface FiltrosDeCasos {
 }
 
 const PAGINA = 100;
-/** Tope de páginas por lectura: 60 casos caben en el índice del bot, así que esto solo evita un ciclo si el cursor no avanza. */
+/** Tope de páginas por lectura: 300 casos caben en el índice del bot, así que esto solo evita un ciclo si el cursor no avanza. */
 const MAXIMO_DE_PAGINAS = 20;
 
 /** Estado de la pantalla «Casos de uso» (D11): lo que dijo el servidor, sin store global. */

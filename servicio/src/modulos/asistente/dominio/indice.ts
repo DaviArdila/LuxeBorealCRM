@@ -1,6 +1,6 @@
 /** Topes del índice (CAS8): constantes de código, como el resto de topes del asistente; el prompt de cada turno lo lleva entero. */
-export const MAX_CASOS_INDICE = 60;
-export const MAX_CARACTERES_INDICE = 6000;
+export const MAX_CASOS_INDICE = 300;
+export const MAX_CARACTERES_INDICE = 30_000;
 /**
  * Tope de la suma de los textos de los casos del índice que viajan dentro del prompt (CAS8, latencia del bot): por
  * debajo, el modelo ya tiene cada texto y se ahorra una vuelta por `consultar_caso`; por encima, el prompt lleva solo el
@@ -33,7 +33,7 @@ export function lineaDeIndice(entrada: EntradaIndice): string {
 }
 
 /**
- * Arma el índice (CAS8) con los casos ya ordenados por categoría y título: toma los primeros que caben en 60 casos y 6.000
+ * Arma el índice (CAS8) con los casos ya ordenados por categoría y título: toma los primeros que caben en 300 casos y 30.000
  * caracteres (cada línea más un salto). Recortar es por orden, nunca al azar, y quien llama avisa en el log solo con conteos.
  */
 export function construirIndice(casos: readonly EntradaIndice[]): IndiceCasos {

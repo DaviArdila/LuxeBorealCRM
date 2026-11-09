@@ -422,9 +422,9 @@ describe('ConsultaCasos contra Postgres y Redis (Fase 12, T6, integración)', ()
     expect((await casos.indice()).map((e) => e.titulo)).toEqual(['Águila', 'Zorro', 'Abeja', 'Búho']);
   });
 
-  it('CAS8 — Un índice de 70 casos se recorta a los primeros 60 y avisa solo con conteos', async () => {
+  it('CAS8 — Un índice de 310 casos se recorta a los primeros 300 y avisa solo con conteos', async () => {
     const { casos, prisma, version } = await crearContexto();
-    for (let i = 1; i <= 70; i += 1) {
+    for (let i = 1; i <= 310; i += 1) {
       await crearCasoDeIntencion(prisma, { titulo: `Caso ${String(i).padStart(3, '0')}`, cuandoAplica: 'Cuando preguntan.', texto: 'TEXTO-CONFIDENCIAL' });
     }
     await version.incrementar();
@@ -432,9 +432,9 @@ describe('ConsultaCasos contra Postgres y Redis (Fase 12, T6, integración)', ()
 
     const indice = await casos.indice();
 
-    expect(indice).toHaveLength(60);
-    expect(indice[59]?.titulo).toBe('Caso 060');
-    expect(aviso).toHaveBeenCalledWith({ evento: 'asistente.indice-recortado', total: 70, incluidos: 60 });
+    expect(indice).toHaveLength(300);
+    expect(indice[299]?.titulo).toBe('Caso 300');
+    expect(aviso).toHaveBeenCalledWith({ evento: 'asistente.indice-recortado', total: 310, incluidos: 300 });
     expect(JSON.stringify(aviso.mock.calls)).not.toContain('TEXTO-CONFIDENCIAL');
   });
 
