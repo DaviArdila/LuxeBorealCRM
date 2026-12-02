@@ -61,5 +61,12 @@
     "motivo": "Severidad heredada de fast-glob (sin aviso propio); fija fast-glob ~3.2.12 incluso en su última versión (6.17.0). Solo se usa en desarrollo para npm run contrato:lint. Revisar cuando braces publique un parche o si se cambia de linter de OpenAPI.",
     "fecha": "2026-10-02",
     "revisar_antes_de": "2027-01-02"
+  },
+  {
+    "id": "1248071",
+    "paquete": "effect",
+    "motivo": "effect <=3.22.0 (GHSA-7589-6fvf-x4pw, ReDoS en el regex compilado de Schema.TemplateLiteral): dependencia transitiva de @prisma/config, que fija effect 3.20.0 exacto incluso en prisma 7.10.1; el único fix disponible exige bajar prisma a 6.12.0 (cambio de major). Solo la usa la carga de configuración de la CLI de Prisma en desarrollo y migración, nunca con entradas externas. Revisar cuando Prisma publique un parche en la serie 7.x.",
+    "fecha": "2026-12-02",
+    "revisar_antes_de": "2027-03-02"
   }
 ]
