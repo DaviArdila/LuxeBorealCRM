@@ -30,7 +30,7 @@ export type CasosDelPrompt =
  * Nunca lanza: si la base falla el índice sale vacío y la consulta no encuentra nada, y el turno sigue.
  */
 export interface ConsultaCasos {
-  /** Los casos de intención activos, por orden de categoría y título, acotados a 60 casos y 6.000 caracteres. */
+  /** Los casos de intención activos, por orden de categoría y título, acotados a 300 casos y 30.000 caracteres. */
   indice(): Promise<readonly EntradaIndice[]>;
   /** Los mismos casos del índice, con su texto y su modo si la suma de los textos cabe en 8.000 caracteres. */
   casosDelPrompt(): Promise<CasosDelPrompt>;

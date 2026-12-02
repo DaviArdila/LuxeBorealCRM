@@ -84,7 +84,8 @@ Hechos del repositorio al 2026-10-05:
    con respaldo en código. Se editan; no se crean desde la API, no se borran y no se desactivan.
 4. **Un puerto único** `TextosAsistente` con copia en memoria invalidada por una versión en Redis (el mecanismo del estilo).
    Ningún otro módulo lee un texto desde `parametro`.
-5. **`consultar_caso` e índice** de casos de intención en el prompt, con tope de 60 casos y 6.000 caracteres; reemplaza a
+5. **`consultar_caso` e índice** de casos de intención en el prompt, con tope de 60 casos y 6.000 caracteres (subido a 300 casos y
+   30.000 caracteres el 2026-11-09, `odd/tasks/tope-indice-casos.md`); reemplaza a
    `consultar_politica`. Los textos se validan como el estilo (sin pesos, SKU ni marcadores).
 6. **Estilo en `version_estilo`** (versión, texto, vigente, fecha, autor con su nombre como instantánea), con índice único parcial
    de la vigente. El puerto `RepositorioEstilo` y su comportamiento externo no cambian.

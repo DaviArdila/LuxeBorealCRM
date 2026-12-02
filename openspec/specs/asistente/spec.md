@@ -357,7 +357,7 @@ Fase que lo implementa: 12; 12d (cinco claves y sin consumo desde `catalogo`)
 ### Requirement: CAS8 — El agente conoce los casos de intención y los consulta con `consultar_caso`
 
 El prompt de cada turno MUST incluir un **índice** de los casos de intención activos (título y «cuándo aplica»), acotado
-a 60 casos y 6.000 caracteres; si se excede, MUST recortarse por orden de categoría y avisar en el log sin contenido. Los
+a 300 casos y 30.000 caracteres; si se excede, MUST recortarse por orden de categoría y avisar en el log sin contenido. Los
 casos que la migración convierte (CAS14) y los que sembró una política (CAS6) entran al índice como cualquier otro
 caso de intención. Si la suma de los textos de los casos del índice cabe en 8.000 caracteres (constante de código), cada
 caso del índice MUST viajar en la parte estable del prompt con su texto y su modo, presentados exactamente como los
@@ -370,9 +370,11 @@ cita de AGT8); en modo `guia` MUST usarse como base sin agregar datos que el cas
 leerse con el mismo mecanismo de versión que CAS7, de modo que un caso editado rija en el siguiente turno.
 
 (Previously: el índice excluía a `contra_entrega` solo por ser de intención con clave; ahora ningún caso de intención tiene clave.
-Hasta `odd/tasks/latencia-bot.md` el prompt llevaba solo el índice y cada texto se pedía con `consultar_caso`.)
+Hasta `odd/tasks/latencia-bot.md` el prompt llevaba solo el índice y cada texto se pedía con `consultar_caso`.
+Hasta `odd/tasks/tope-indice-casos.md` el índice se acotaba a 60 casos y 6.000 caracteres.)
 
-Fase que lo implementa: 12; 12d (los casos convertidos entran al índice); `odd/tasks/latencia-bot.md` (textos en el prompt)
+Fase que lo implementa: 12; 12d (los casos convertidos entran al índice); `odd/tasks/latencia-bot.md` (textos en el prompt);
+`odd/tasks/tope-indice-casos.md` (tope de 300 casos)
 
 #### Scenario: El índice lista los casos de intención activos
 

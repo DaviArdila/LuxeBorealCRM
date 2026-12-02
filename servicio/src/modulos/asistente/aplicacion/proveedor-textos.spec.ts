@@ -190,14 +190,14 @@ describe('asistente/aplicacion — ProveedorTextos (CAS7)', () => {
     });
   });
 
-  it('CAS8 — Un índice de 70 casos se recorta a 60 y avisa solo con conteos', async () => {
-    const setenta = Array.from({ length: 70 }, (_, i) => caso(`Caso ${String(i + 1).padStart(3, '0')}`, { texto: 'TEXTO-CONFIDENCIAL' }));
-    const { proveedor } = crear({}, setenta);
+  it('CAS8 — Un índice de 310 casos se recorta a 300 y avisa solo con conteos', async () => {
+    const muchos = Array.from({ length: 310 }, (_, i) => caso(`Caso ${String(i + 1).padStart(3, '0')}`, { texto: 'TEXTO-CONFIDENCIAL' }));
+    const { proveedor } = crear({}, muchos);
 
     const indice = await proveedor.indice();
 
-    expect(indice).toHaveLength(60);
-    expect(avisos).toHaveBeenCalledWith({ evento: 'asistente.indice-recortado', total: 70, incluidos: 60 });
+    expect(indice).toHaveLength(300);
+    expect(avisos).toHaveBeenCalledWith({ evento: 'asistente.indice-recortado', total: 310, incluidos: 300 });
     expect(JSON.stringify(avisos.mock.calls)).not.toContain('TEXTO-CONFIDENCIAL');
   });
 
@@ -263,13 +263,13 @@ describe('asistente/aplicacion — ProveedorTextos (CAS7)', () => {
   });
 
   it('CAS8 — Los casos del prompt son los mismos del índice recortado', async () => {
-    const setenta = Array.from({ length: 70 }, (_, i) => caso(`Caso ${String(i + 1).padStart(3, '0')}`, { texto: 't' }));
-    const { proveedor } = crear({}, setenta);
+    const muchos = Array.from({ length: 310 }, (_, i) => caso(`Caso ${String(i + 1).padStart(3, '0')}`, { texto: 't' }));
+    const { proveedor } = crear({}, muchos);
 
     const resultado = await proveedor.casosDelPrompt();
 
     expect(resultado.conTextos).toBe(true);
-    expect(resultado.casos).toHaveLength(60);
+    expect(resultado.casos).toHaveLength(300);
   });
 
   it('CAS8 — Una base caída deja los casos del prompt vacíos', async () => {
