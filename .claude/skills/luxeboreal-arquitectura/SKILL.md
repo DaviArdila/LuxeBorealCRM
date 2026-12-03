@@ -53,14 +53,14 @@ src/
     │                                                aún sin registrar en AppModule)
     ├── catalogo/                                  (Fase 02: dominio de producto/envío, caché
     │                                                con invalidación por versión, servicios de
-    │                                                aplicación; Fase 03: dominio de validación e
-    │                                                importación (IMP#), puertos FuenteCatalogo/
-    │                                                RepositorioImportacionCatalogo, orquestador
-    │                                                todo-o-nada; aún sin registrar en AppModule)
+    │                                                aplicación; Fases 13a/13b: escritura de
+    │                                                productos, fotos, tarifas y cobertura con
+    │                                                su API de admin (el importador de Sheets se
+    │                                                retiró en la 13b))
     ├── horario/                                   (Fase 02: puerto Horario sobre patrón semanal
     │                                                + excepciones; aún sin registrar en AppModule)
     ├── medios/                                    (Fase 03: puerto Almacenamiento sobre MinIO,
-    │                                                generación de collage; capacidad genérica
+    │                                                redimensionado de fotos (MED6); capacidad genérica
     │                                                reutilizable por módulos futuros con archivos;
     │                                                aún sin registrar en AppModule)
     ├── canales/                                   (Fase 04: webhook Chatwoot con body crudo +
