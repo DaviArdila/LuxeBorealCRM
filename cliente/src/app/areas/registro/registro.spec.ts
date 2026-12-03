@@ -39,4 +39,14 @@ describe('D9 — El registro de áreas describe cada área con datos coherentes'
     expect(rutas.map((ruta) => ruta.path)).toEqual(['', 'horario', 'envios', 'gasto-llm']);
     expect(configuracion!.menu[0]?.hijos?.map((hijo) => hijo.titulo)).toEqual(['Horario', 'Envíos', 'Gasto del LLM']);
   });
+
+  it('SHL13 — El área Inventario es de admin y asesor y carga «Productos» en diferido', async () => {
+    const inventario = REGISTRO_DE_AREAS.find((area) => area.id === 'inventario');
+
+    expect(inventario?.roles).toEqual(['admin', 'asesor']);
+    expect(inventario?.icono).toBe('inventory_2');
+    const rutas = await inventario!.rutas();
+    expect(rutas.map((ruta) => ruta.path)).toEqual(['', 'productos']);
+    expect(inventario!.menu[0]?.hijos?.map((hijo) => hijo.ruta)).toEqual(['/inventario/productos']);
+  });
 });
