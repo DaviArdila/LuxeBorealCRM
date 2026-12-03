@@ -198,6 +198,36 @@ export const CATALOGO_CODIGOS = Object.freeze({
     status: 422,
     title: 'El orden no incluye exactamente las fotos del producto',
   },
+  /** CAT24: la tarifa que se quiso reemplazar o borrar no existe. */
+  'tarifa-no-encontrada': {
+    status: 404,
+    title: 'La tarifa no existe',
+  },
+  /** CAT23, CAT24: la tarifa incumple las reglas para guardarse; el motivo de cada campo va en `errores`. */
+  'tarifa-invalida': {
+    status: 422,
+    title: 'La tarifa no cumple las reglas para guardarse',
+  },
+  /** CAT25: la zona sin cobertura que se quiso quitar no existe. */
+  'zona-no-encontrada': {
+    status: 404,
+    title: 'La zona sin cobertura no existe',
+  },
+  /** CAT25: esa zona ya estaba excluida. */
+  'zona-duplicada': {
+    status: 409,
+    title: 'Esa zona ya está sin cobertura',
+  },
+  /** CAT25: el departamento o la ciudad no existen, la ciudad es de otro departamento o el motivo es muy largo. */
+  'zona-invalida': {
+    status: 422,
+    title: 'La zona no cumple las reglas para guardarse',
+  },
+  /** GEO1: el código de departamento no existe en el catálogo DANE. */
+  'departamento-no-encontrado': {
+    status: 404,
+    title: 'El departamento no existe',
+  },
 } as const);
 
 /** Un código fuera de {@link CATALOGO_CODIGOS} no compila (D5). */

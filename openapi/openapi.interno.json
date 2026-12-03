@@ -6819,6 +6819,910 @@
         ]
       }
     },
+    "/api/v1/catalogo/cobertura": {
+      "get": {
+        "operationId": "listarCobertura",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "ciudad": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "nombre": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "nombre"
+                        ],
+                        "type": [
+                          "object",
+                          "null"
+                        ]
+                      },
+                      "departamento": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "nombre": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "nombre"
+                        ],
+                        "type": "object"
+                      },
+                      "id": {
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                        "type": "string"
+                      },
+                      "motivo": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "departamento",
+                      "ciudad",
+                      "motivo"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Las zonas excluidas con el nombre de su departamento y, si la tienen, de su ciudad."
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Sin sesión válida (peticion-no-autenticada)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Sin el rol admin (rol-insuficiente)."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Lista las zonas sin cobertura por departamento y ciudad",
+        "tags": [
+          "Cobertura"
+        ]
+      },
+      "post": {
+        "operationId": "agregarZonaSinCobertura",
+        "parameters": [
+          {
+            "description": "Anti-CSRF: siempre `1`.",
+            "in": "header",
+            "name": "X-Luxe-Csrf",
+            "required": true,
+            "schema": {
+              "enum": [
+                "1"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "ciudadId": {
+                    "maxLength": 10,
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "departamentoId": {
+                    "maxLength": 10,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "motivo": {
+                    "maxLength": 1000,
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "departamentoId"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "ciudad": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "nombre": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "nombre"
+                      ],
+                      "type": [
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "departamento": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "nombre": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "nombre"
+                      ],
+                      "type": "object"
+                    },
+                    "id": {
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                      "type": "string"
+                    },
+                    "motivo": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "departamento",
+                    "ciudad",
+                    "motivo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "La zona agregada."
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "El cuerpo no cumple el esquema (validacion-fallida)."
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Sin sesión válida (peticion-no-autenticada)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Sin el rol admin (rol-insuficiente) o sin el encabezado anti-CSRF (encabezado-csrf-ausente)."
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "La zona ya estaba excluida (zona-duplicada)."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "El departamento o la ciudad no existen, la ciudad es de otro departamento o el motivo pasa de 120 caracteres (zona-invalida)."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Excluye un departamento entero o una de sus ciudades",
+        "tags": [
+          "Cobertura"
+        ]
+      }
+    },
+    "/api/v1/catalogo/cobertura/{id}": {
+      "delete": {
+        "operationId": "quitarZonaSinCobertura",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Anti-CSRF: siempre `1`.",
+            "in": "header",
+            "name": "X-Luxe-Csrf",
+            "required": true,
+            "schema": {
+              "enum": [
+                "1"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "La zona se quitó."
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "El identificador no cumple el esquema (validacion-fallida)."
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Sin sesión válida (peticion-no-autenticada)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Sin el rol admin (rol-insuficiente) o sin el encabezado anti-CSRF (encabezado-csrf-ausente)."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "La zona no existe (zona-no-encontrada)."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Quita una zona sin cobertura",
+        "tags": [
+          "Cobertura"
+        ]
+      }
+    },
     "/api/v1/catalogo/productos": {
       "get": {
         "operationId": "listarProductos",
@@ -10268,6 +11172,1438 @@
         ]
       }
     },
+    "/api/v1/catalogo/tarifas": {
+      "get": {
+        "operationId": "listarTarifas",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "ciudad": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "nombre": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "nombre"
+                        ],
+                        "type": [
+                          "object",
+                          "null"
+                        ]
+                      },
+                      "contraentregaDisponible": {
+                        "type": "boolean"
+                      },
+                      "departamento": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "nombre": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "nombre"
+                        ],
+                        "type": [
+                          "object",
+                          "null"
+                        ]
+                      },
+                      "diasMax": {
+                        "maximum": 9007199254740991,
+                        "minimum": -9007199254740991,
+                        "type": "integer"
+                      },
+                      "diasMin": {
+                        "maximum": 9007199254740991,
+                        "minimum": -9007199254740991,
+                        "type": "integer"
+                      },
+                      "id": {
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                        "type": "string"
+                      },
+                      "pesoMaxG": {
+                        "maximum": 9007199254740991,
+                        "minimum": -9007199254740991,
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "pesoMinG": {
+                        "maximum": 9007199254740991,
+                        "minimum": -9007199254740991,
+                        "type": "integer"
+                      },
+                      "rangoMaxCop": {
+                        "maximum": 9007199254740991,
+                        "minimum": -9007199254740991,
+                        "type": "integer"
+                      },
+                      "rangoMinCop": {
+                        "maximum": 9007199254740991,
+                        "minimum": -9007199254740991,
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "departamento",
+                      "ciudad",
+                      "pesoMinG",
+                      "pesoMaxG",
+                      "rangoMinCop",
+                      "rangoMaxCop",
+                      "diasMin",
+                      "diasMax",
+                      "contraentregaDisponible"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Todas las tarifas con su destino, en el orden de especificidad."
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Sin sesión válida (peticion-no-autenticada)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Sin el rol admin (rol-insuficiente)."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Lista las tarifas de envío: nacionales, luego por departamento y ciudad",
+        "tags": [
+          "Tarifas"
+        ]
+      },
+      "post": {
+        "operationId": "crearTarifa",
+        "parameters": [
+          {
+            "description": "Anti-CSRF: siempre `1`.",
+            "in": "header",
+            "name": "X-Luxe-Csrf",
+            "required": true,
+            "schema": {
+              "enum": [
+                "1"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "ciudadId": {
+                    "maxLength": 10,
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "contraentregaDisponible": {
+                    "type": "boolean"
+                  },
+                  "departamentoId": {
+                    "maxLength": 10,
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "diasMax": {
+                    "type": "number"
+                  },
+                  "diasMin": {
+                    "type": "number"
+                  },
+                  "pesoMaxG": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "pesoMinG": {
+                    "type": "number"
+                  },
+                  "rangoMaxCop": {
+                    "type": "number"
+                  },
+                  "rangoMinCop": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "contraentregaDisponible"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "ciudad": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "nombre": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "nombre"
+                      ],
+                      "type": [
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "contraentregaDisponible": {
+                      "type": "boolean"
+                    },
+                    "departamento": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "nombre": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "nombre"
+                      ],
+                      "type": [
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "diasMax": {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    "diasMin": {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    "id": {
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                      "type": "string"
+                    },
+                    "pesoMaxG": {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "pesoMinG": {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    "rangoMaxCop": {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    "rangoMinCop": {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "departamento",
+                    "ciudad",
+                    "pesoMinG",
+                    "pesoMaxG",
+                    "rangoMinCop",
+                    "rangoMaxCop",
+                    "diasMin",
+                    "diasMax",
+                    "contraentregaDisponible"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "La tarifa creada."
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "El cuerpo no cumple el esquema (validacion-fallida)."
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Sin sesión válida (peticion-no-autenticada)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Sin el rol admin (rol-insuficiente) o sin el encabezado anti-CSRF (encabezado-csrf-ausente)."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "La tarifa incumple las reglas de CAT23; cada campo viene en `errores` (tarifa-invalida)."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Crea una tarifa de envío",
+        "tags": [
+          "Tarifas"
+        ]
+      }
+    },
+    "/api/v1/catalogo/tarifas/{id}": {
+      "delete": {
+        "operationId": "borrarTarifa",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Anti-CSRF: siempre `1`.",
+            "in": "header",
+            "name": "X-Luxe-Csrf",
+            "required": true,
+            "schema": {
+              "enum": [
+                "1"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "La tarifa se borró."
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "El identificador no cumple el esquema (validacion-fallida)."
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Sin sesión válida (peticion-no-autenticada)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Sin el rol admin (rol-insuficiente) o sin el encabezado anti-CSRF (encabezado-csrf-ausente)."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "La tarifa no existe (tarifa-no-encontrada)."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Borra una tarifa de envío",
+        "tags": [
+          "Tarifas"
+        ]
+      },
+      "put": {
+        "operationId": "reemplazarTarifa",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Anti-CSRF: siempre `1`.",
+            "in": "header",
+            "name": "X-Luxe-Csrf",
+            "required": true,
+            "schema": {
+              "enum": [
+                "1"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "ciudadId": {
+                    "maxLength": 10,
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "contraentregaDisponible": {
+                    "type": "boolean"
+                  },
+                  "departamentoId": {
+                    "maxLength": 10,
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "diasMax": {
+                    "type": "number"
+                  },
+                  "diasMin": {
+                    "type": "number"
+                  },
+                  "pesoMaxG": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "pesoMinG": {
+                    "type": "number"
+                  },
+                  "rangoMaxCop": {
+                    "type": "number"
+                  },
+                  "rangoMinCop": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "contraentregaDisponible"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "ciudad": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "nombre": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "nombre"
+                      ],
+                      "type": [
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "contraentregaDisponible": {
+                      "type": "boolean"
+                    },
+                    "departamento": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "nombre": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "nombre"
+                      ],
+                      "type": [
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "diasMax": {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    "diasMin": {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    "id": {
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                      "type": "string"
+                    },
+                    "pesoMaxG": {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "pesoMinG": {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    "rangoMaxCop": {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    "rangoMinCop": {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "departamento",
+                    "ciudad",
+                    "pesoMinG",
+                    "pesoMaxG",
+                    "rangoMinCop",
+                    "rangoMaxCop",
+                    "diasMin",
+                    "diasMax",
+                    "contraentregaDisponible"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "La tarifa guardada."
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "El identificador o el cuerpo no cumplen el esquema (validacion-fallida)."
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Sin sesión válida (peticion-no-autenticada)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Sin el rol admin (rol-insuficiente) o sin el encabezado anti-CSRF (encabezado-csrf-ausente)."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "La tarifa no existe (tarifa-no-encontrada)."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "La tarifa incumple las reglas de CAT23 (tarifa-invalida)."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Reemplaza todos los campos de una tarifa de envío",
+        "tags": [
+          "Tarifas"
+        ]
+      }
+    },
     "/api/v1/configuracion/envios": {
       "get": {
         "operationId": "obtenerConfiguracionEnvios",
@@ -12866,6 +15202,456 @@
         "summary": "Borra la excepción de horario de una fecha (AAAA-MM-DD)",
         "tags": [
           "Configuracion"
+        ]
+      }
+    },
+    "/api/v1/geografia/departamentos": {
+      "get": {
+        "operationId": "listarDepartamentos",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "nombre": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "nombre"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Los departamentos ordenados por nombre."
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Sin sesión válida (peticion-no-autenticada)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Sin el rol admin (rol-insuficiente)."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Lista los departamentos con su código DANE, por nombre",
+        "tags": [
+          "Geografia"
+        ]
+      }
+    },
+    "/api/v1/geografia/departamentos/{id}/ciudades": {
+      "get": {
+        "operationId": "listarCiudadesDeDepartamento",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "pattern": "^\\d{2}$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "nombre": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "nombre"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Las ciudades del departamento ordenadas por nombre."
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "El código no cumple el esquema (validacion-fallida)."
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Sin sesión válida (peticion-no-autenticada)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Sin el rol admin (rol-insuficiente)."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "El departamento no existe (departamento-no-encontrado)."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Lista las ciudades de un departamento, por nombre",
+        "tags": [
+          "Geografia"
         ]
       }
     },
