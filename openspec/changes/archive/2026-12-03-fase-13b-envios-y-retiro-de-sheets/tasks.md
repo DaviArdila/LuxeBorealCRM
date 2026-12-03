@@ -41,7 +41,7 @@
   dueño aprobó Q1, migración propia que borra `clave_collage` y `fotos_hash` (`MODELO_DATOS.md` primero). RED: test de
   fronteras que exige que `catalogo` no exporte `ImportarCatalogo` ni `FUENTE_CATALOGO`, y test de SHL13 sin el aviso.
   Excepción de tamaño prevista.
-- [ ] **T7 — Cierre.** Guía `docs/operacion/catalogo.md` con tarifas y cobertura; `docs/operacion/cliente-back-office.md`
+- [x] **T7 — Cierre.** Guía `docs/operacion/catalogo.md` con tarifas y cobertura; `docs/operacion/cliente-back-office.md`
   y `docs/operacion/configuracion-del-negocio.md` al día; `verify-report.md`; deltas fusionados en `openspec/specs/`
   (dominio nuevo `geografia`); change archivado; `docs/fases/README.md` y `docs/migracion/inventario.md` al día.
 - [ ] **`[manual]` — Prueba del dueño (fuera del conteo de tareas).** Cargar las tarifas y zonas reales, preguntar por
