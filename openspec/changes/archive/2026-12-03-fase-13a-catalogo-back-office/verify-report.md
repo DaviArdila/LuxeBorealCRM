@@ -63,10 +63,11 @@ Resultados de cada tarea (ver `tasks.md`, «Evidencia») y la corrida de cierre:
 | `npm run lint`, `typecheck`, `fronteras` (servicio) | Verde |
 | `npm test` (unit) | 1.852 tests al cerrar T4 |
 | `npm run test:integracion` | 534 tests al cerrar T4; `prompts-build` falla solo en Windows (conocido) |
-| `npm run test:e2e` | 148 tests al cerrar T4, más el de CAT18 de punta a punta (ver la corrida de cierre abajo) |
+| `npm run test:e2e` | Cierre: 149 tests (13 archivos) en verde con `npx vitest run --project e2e --no-file-parallelism`. La corrida en paralelo de `npm run test:e2e` en esta máquina Windows dio 15 fallas por tiempo (20 s) y por Postgres/Redis que no respondían, en archivos que esta fase no toca; en serie pasan todos |
 | `npm run evals` | Verde al cerrar T4 |
 | `contrato:deriva`, `contrato:lint`, `contrato:diff` | Sin deriva, 0 errores, sin cambios incompatibles |
 | `npm --prefix cliente run ci` | Al cerrar T7: lint, 224 tests, 22 de herramientas, build y `api:deriva` en verde |
+| `npm run lint`, `typecheck` (cierre) | Verde |
 | `npm run commits` | Verde en el rango de la rama de cierre |
 | `npm run ci` en GitHub Actions | Verde en los PR #154-#157 |
 
