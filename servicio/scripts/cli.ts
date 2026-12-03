@@ -13,7 +13,6 @@ import { compararContrato, type ResultadoComparacionContrato } from './comparar-
 import { validarFlujos, type ResultadoValidacionFlujos } from './validar-flujos.js';
 import { sembrarGeografia, type ResultadoSemillaGeografia } from './sembrar-geografia.js';
 import { catalogoEjemplo, type ResultadoCatalogoEjemploCli } from './catalogo-ejemplo.js';
-import { importarCatalogo, type ResultadoImportarCatalogoCli } from './importar-catalogo.js';
 import { anonimizarConversacion, type ResultadoAnonimizar } from './evals/anonimizar.js';
 import { promptEstilo, type ResultadoPromptEstiloCli } from './prompt-estilo.js';
 import { usuarioCrear, type ResultadoUsuarioCrearCli } from './usuario-crear.js';
@@ -42,7 +41,6 @@ type Resultado =
   | ResultadoComparacionContrato
   | ResultadoValidacionFlujos
   | ResultadoSemillaGeografia
-  | ResultadoImportarCatalogoCli
   | ResultadoCatalogoEjemploCli
   | ResultadoAnonimizar
   | ResultadoPromptEstiloCli
@@ -95,9 +93,6 @@ async function main(): Promise<void> {
     case 'semilla:geografia':
       imprimirResultado(await sembrarGeografia());
       return;
-    case 'catalogo:importar':
-      imprimirResultado(await importarCatalogo(resto));
-      return;
     case 'catalogo:ejemplo':
       imprimirResultado(await catalogoEjemplo(resto));
       return;
@@ -117,7 +112,7 @@ async function main(): Promise<void> {
       process.stderr.write(
         `cli: comando desconocido "${comando ?? ''}". Comandos válidos: secretos, commits, ` +
           'auditoria [--directorio <carpeta>], contrato:generar, contrato:deriva, contrato:diff, flujos, ' +
-          'semilla:geografia, catalogo:importar, catalogo:ejemplo, evals:anonimizar, prompt:estilo, usuario:crear, casos:sembrar.\n',
+          'semilla:geografia, catalogo:ejemplo, evals:anonimizar, prompt:estilo, usuario:crear, casos:sembrar.\n',
       );
       process.exitCode = 1;
   }

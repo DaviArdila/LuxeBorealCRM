@@ -136,7 +136,7 @@ function reportar(
 
 /**
  * Contexto mínimo del comando: configuración, reloj y el estilo editable, sin levantar HTTP, el LLM ni las
- * colas. Mismo patrón que `catalogo:importar`: se crea al ejecutarse y se cierra siempre.
+ * colas. Mismo patrón que `catalogo:ejemplo`: se crea al ejecutarse y se cierra siempre.
  */
 @Module({ imports: [ConfiguracionModule, RelojModule, EstiloModule] })
 class ContextoPromptEstilo {}

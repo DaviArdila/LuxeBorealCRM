@@ -58,7 +58,6 @@ function configuracionDePrueba(chatwootFalso: ChatwootFalso): Configuracion {
     MINIO_SECRET_KEY: 'luxeclave',
     MINIO_BUCKET: 'luxeboreal-medios',
     MINIO_URL_PUBLICA: undefined,
-    CATALOGO_SHEET_ID: undefined,
     CHATWOOT_URL: chatwootFalso.url(),
     CHATWOOT_ACCOUNT_ID: 1,
     CHATWOOT_BOT_TOKEN: 'token-de-prueba',

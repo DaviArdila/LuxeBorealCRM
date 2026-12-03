@@ -88,8 +88,6 @@ export const esquemaConfiguracion = z
     MINIO_BUCKET: z.string().default('luxeboreal-medios'),
     /** Si falta, `AlmacenamientoMinio` arma la URL pública con endpoint + puerto + SSL (D3). */
     MINIO_URL_PUBLICA: z.string().url().optional(),
-    /** Valor por defecto de `--sheet-id`; el CLI de importación también lo acepta como flag. */
-    CATALOGO_SHEET_ID: z.string().optional(),
     /** Canal Chatwoot (Fase 04, D2/D3/D12 de `design.md`): API de salida y firma del webhook. */
     CHATWOOT_URL: z.string().url().default('http://localhost:3001'),
     CHATWOOT_ACCOUNT_ID: z.coerce.number().int().min(1).default(1),
@@ -105,7 +103,7 @@ export const esquemaConfiguracion = z
      * 401 a un token de Agent Bot en `GET .../messages`. Ausente o vacío ⇒ la lectura cae a
      * `CHATWOOT_BOT_TOKEN` con un `warn` de arranque. No es obligatorio en production (pregunta P41).
      * `optional` (no `default('')`) para no obligar a cada configuración literal de los tests a
-     * declararla, igual que `MINIO_URL_PUBLICA` y `CATALOGO_SHEET_ID`.
+     * declararla, igual que `MINIO_URL_PUBLICA`.
      */
     CHATWOOT_API_TOKEN_LECTURA: z.string().optional(),
     /** Vacío ⇒ la guardia de firma rechaza todo (D3, falla cerrada); obligatorio en production. */
@@ -189,11 +187,6 @@ export const esquemaConfiguracion = z
     AGENTE_MAX_VUELTAS: z.coerce.number().int().min(1).max(8).default(5),
     /** Turnos previos de la sesión que se envían al LLM (Fase 07b, D10, AGT7); 0 = sin historial. */
     AGENTE_HISTORIAL_TURNOS: z.coerce.number().int().min(0).max(20).default(6),
-    /** El importador genera el collage de cada producto solo si es `'true'` (Fase 08b, IMP15). */
-    CATALOGO_GENERAR_COLLAGE: z
-      .enum(['true', 'false'])
-      .default('false')
-      .transform((valor) => valor === 'true'),
     /** Fotos individuales máximas por sesión (Fase 07b, D10, AGT9). */
     AGENTE_FOTOS_INDIVIDUALES_MAX: z.coerce.number().int().min(1).max(10).default(4),
     /** Proveedor `openai` directo (LLM17); obligatoria en production solo si un perfil usa `openai:`. */

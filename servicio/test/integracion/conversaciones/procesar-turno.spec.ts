@@ -83,7 +83,6 @@ async function crearAplicacion(
     MINIO_SECRET_KEY: 'luxeclave',
     MINIO_BUCKET: 'luxeboreal-medios',
     MINIO_URL_PUBLICA: undefined,
-    CATALOGO_SHEET_ID: undefined,
     CHATWOOT_URL: 'http://localhost:3001',
     CHATWOOT_ACCOUNT_ID: 1,
     CHATWOOT_BOT_TOKEN: '',

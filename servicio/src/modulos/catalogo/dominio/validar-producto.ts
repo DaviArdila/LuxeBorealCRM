@@ -1,5 +1,5 @@
 /**
- * Validación única de un producto (CAT15, design.md D2): la usan la creación, la edición y el importador mientras exista.
+ * Validación única de un producto (CAT15, design.md D2): la usan la creación y la edición.
  * Pura: recibe los campos ya tipados y devuelve el valor normalizado o los errores por campo. El motivo nombra la regla
  * rota y nunca copia el texto recibido (R14).
  */

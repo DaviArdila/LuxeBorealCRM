@@ -6,7 +6,7 @@ const CALIDAD_JPEG_FOTO = 80;
 
 /**
  * Redimensiona una foto para que su lado más largo no pase de 1600 píxeles (sin agrandar una más pequeña) y la devuelve como
- * JPEG de calidad 80 (MED6). La usan la subida del back office (CAT19) y, mientras exista, el importador.
+ * JPEG de calidad 80 (MED6). La usa la subida del back office (CAT19).
  */
 export async function redimensionarFoto(buffer: Buffer): Promise<Buffer> {
   return sharp(buffer)

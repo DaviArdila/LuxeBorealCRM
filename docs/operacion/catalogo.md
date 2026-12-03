@@ -4,10 +4,6 @@
 Productos**. El admin escribe; el asesor solo mira. Lo que guardas lo ve el bot en su **siguiente mensaje**, sin reiniciar
 ni desplegar.
 
-> **Importante: desde la 13a no corras `npm run catalogo:importar`.** El importador de Google Sheets sigue en el
-> código hasta la 13b, pero ya no es el camino: pisaría con la hoja lo que editaste aquí. La Fase 13b lo retira. La
-> pantalla lo recuerda con un aviso fijo.
-
 ## Quién puede qué
 
 | Rol | Ve la lista y las fotos | Crea, edita, activa y sube fotos |
@@ -80,6 +76,6 @@ queda guardado igual, el servidor deja un aviso en los logs y la copia vieja cad
 
 ## Qué sigue
 
-La Fase 13b retira el importador, Google Sheets y el collage, y agrega las pantallas de tarifas y zonas sin cobertura. El
+La Fase 13b retiró el importador, Google Sheets y el collage, y agregó las pantallas de tarifas y zonas sin cobertura. El
 stock llega en la 13c. Este mismo camino (API de admin) es el que usa la pantalla; el contrato está en `openapi/openapi.json`
 y la guía del cliente en [cliente del back office](cliente-back-office.md).

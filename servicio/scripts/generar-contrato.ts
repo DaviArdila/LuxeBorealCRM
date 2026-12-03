@@ -30,7 +30,6 @@ const CONFIGURACION_DE_GENERACION: Configuracion = {
   MINIO_SECRET_KEY: 'luxeclave',
   MINIO_BUCKET: 'luxeboreal-medios',
   MINIO_URL_PUBLICA: undefined,
-  CATALOGO_SHEET_ID: undefined,
   // Fase 04, T3: la generación del contrato no envía cuerpos al webhook; solo necesitan cumplir
   // el formato que exige esquemaConfiguracion.
   CHATWOOT_URL: 'http://localhost:3001',
@@ -96,8 +95,6 @@ const CONFIGURACION_DE_GENERACION: Configuracion = {
   AGENTE_MAX_VUELTAS: 5,
   AGENTE_HISTORIAL_TURNOS: 6,
   AGENTE_FOTOS_INDIVIDUALES_MAX: 4,
-  // Fase 08b: el importador no genera collage salvo que se active.
-  CATALOGO_GENERAR_COLLAGE: false,
 };
 
 export interface DocumentosContrato {
