@@ -22,13 +22,13 @@
 
 ## Tareas
 
-- [ ] **T1 — Tarifas (CAT23, CAT24 en el servicio).** `dominio/validar-tarifa.ts` con la regla de solape movida desde
+- [x] **T1 — Tarifas (CAT23, CAT24 en el servicio).** `dominio/validar-tarifa.ts` con la regla de solape movida desde
   `validar-catalogo.ts` (D1); puerto `RepositorioEnvioAdmin` y su adaptador; `AdministrarTarifas` con el cerrojo por
   destino (D2). RED: unit de CAT23 e integración de CAT24 (incluida la cotización tras cada cambio y dos escrituras
   concurrentes). Ruta: inline.
-- [ ] **T2 — Cobertura (CAT25 en el servicio).** `AdministrarCobertura` con `zona-duplicada` y `zona-invalida`. RED:
+- [x] **T2 — Cobertura (CAT25 en el servicio).** `AdministrarCobertura` con `zona-duplicada` y `zona-invalida`. RED:
   integración de CAT25 con la cotización. Ruta: inline.
-- [ ] **T3 — API y geografía (CAT24-CAT26, GEO1).** Controladores `tarifas`, `cobertura` y `geografia`, esquemas Zod,
+- [x] **T3 — API y geografía (CAT24-CAT26, GEO1).** Controladores `tarifas`, `cobertura` y `geografia`, esquemas Zod,
   roles y contrato regenerado (`contrato:generar`, `contrato:deriva`, `contrato:lint`, `contrato:diff`). RED: e2e de
   CAT26, GEO1 y los errores RFC 9457. Ruta: inline.
 - [ ] **T4 — Cliente: «Tarifas» y «Cobertura» (SHL16, SHL17, SHL15).** Cliente HTTP regenerado, las dos pantallas y sus
@@ -50,3 +50,14 @@
 ## Evidencia
 
 (Se llena al implementar: RED observado, GREEN, commit y CI de cada tarea.)
+
+- **T1** (`c4873f0`): las pruebas se escribieron con el código presente; RED por mutación: `seSolapan` con `<` en lugar de
+  `<=` rompe «CAT23 — Los extremos incluidos…», y quitar el `pg_advisory_xact_lock` rompe «CAT24 — Dos escrituras
+  simultáneas del mismo destino…». GREEN: unit 1870, integración `administracion-tarifas` 9/9.
+- **T2** (`33587d1`): RED por mutación: no capturar `P2002` rompe «CAT25 — Una zona repetida se rechaza» y el caso de
+  altas simultáneas. GREEN: integración `administracion-cobertura` 7/7.
+- **T3** (`f6ddbef`): RED por mutación: `@Roles('admin','asesor')` rompe CAT26 y cambiar `Cache-Control` rompe GEO1.
+  GREEN: e2e `envios-y-geografia` 17/17. Desviación: el escenario «GEO1 — Un departamento inexistente responde 404» usa
+  `98` y no `99`, porque `99` es Vichada en el DANE real.
+- Batería: lint, typecheck, fronteras, `contrato:deriva`, `contrato:lint` (0 errores), `contrato:diff`, `commits` y
+  `api:deriva` del cliente en verde; unit 1870, integración 550, e2e 166, evals 49 (34 omitidas).
