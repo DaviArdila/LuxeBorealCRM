@@ -6,6 +6,7 @@ import { RedisModule } from '../../plataforma/redis/index.js';
 import { BuscarProductos } from './aplicacion/buscar-productos.js';
 import { CotizarEnvio } from './aplicacion/cotizar-envio.js';
 import { CrearProducto } from './aplicacion/crear-producto.js';
+import { EditarProducto } from './aplicacion/editar-producto.js';
 import { ImportarCatalogo } from './aplicacion/importar-catalogo.js';
 import { ListarProductosActivos } from './aplicacion/listar-productos-activos.js';
 import { ObtenerCatalogoCompacto } from './aplicacion/obtener-catalogo-compacto.js';
@@ -69,6 +70,7 @@ import { REPOSITORIO_PRODUCTO } from './puertos/repositorio-producto.js';
     ImportarCatalogo,
     InvalidarCacheCatalogo,
     CrearProducto,
+    EditarProducto,
   ],
   exports: [
     ObtenerFichaProducto,
