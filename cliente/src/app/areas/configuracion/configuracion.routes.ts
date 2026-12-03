@@ -13,6 +13,16 @@ export const CONFIGURACION_ROUTES: Routes = [
     loadComponent: () => import('./envios/envios.component').then((modulo) => modulo.EnviosComponent),
   },
   {
+    path: 'tarifas',
+    title: 'Tarifas',
+    loadComponent: () => import('./tarifas/tarifas.component').then((modulo) => modulo.TarifasComponent),
+  },
+  {
+    path: 'cobertura',
+    title: 'Cobertura',
+    loadComponent: () => import('./cobertura/cobertura.component').then((modulo) => modulo.CoberturaComponent),
+  },
+  {
     path: 'gasto-llm',
     title: 'Gasto del LLM',
     loadComponent: () => import('./gasto-llm/gasto-llm.component').then((modulo) => modulo.GastoLlmComponent),

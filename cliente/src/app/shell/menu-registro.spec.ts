@@ -52,7 +52,7 @@ describe('SHL15 — El menú tiene dos grupos: «Inventario» y «Bot»', () => 
     expect(grupos(el)).toEqual(['Inventario', 'Bot']);
     await abrirGrupo('Inventario');
     await abrirGrupo('Bot');
-    expect(enlaces(el)).toEqual(['Productos', 'Casos de uso', 'Estilo del bot', 'Horario', 'Envíos', 'Gasto del LLM']);
+    expect(enlaces(el)).toEqual(['Productos', 'Casos de uso', 'Estilo del bot', 'Horario', 'Envíos', 'Tarifas', 'Cobertura', 'Gasto del LLM']);
     expect(grupos(el)).not.toContain('Asistente');
     expect(grupos(el)).not.toContain('Configuración');
   });

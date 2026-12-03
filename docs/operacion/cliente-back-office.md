@@ -1,7 +1,7 @@
 # El cliente del back office
 
 **Resumen.** El cliente es una app web (Angular 22 con Angular Material) que vive en `cliente/` y habla con la API por el contrato. Hoy tiene
-siete pantallas en dos grupos del menú: «Inventario», con **Productos** (la ven `admin` y `asesor`; solo el admin la edita), y «Bot», con **Casos de uso**, **Estilo del bot**, **Horario**, **Envíos** y **Gasto del LLM** (solo para el rol `admin`), más la de iniciar sesión. En desarrollo se
+nueve pantallas en dos grupos del menú: «Inventario», con **Productos** (la ven `admin` y `asesor`; solo el admin la edita), y «Bot», con **Casos de uso**, **Estilo del bot**, **Horario**, **Envíos**, **Tarifas**, **Cobertura** y **Gasto del LLM** (solo para el rol `admin`), más la de iniciar sesión. En desarrollo se
 levantan la API (`servicio/`) y el cliente, y el navegador ve un solo origen. Qué se decidió y por qué:
 [ADR-0022](../adr/0022-cliente-angular-en-el-repo.md) y [ADR-0023](../adr/0023-estructura-servicio-y-cliente.md).
 
@@ -42,12 +42,14 @@ el navegador ve un solo origen y no hace falta publicar la API. El host permitid
 | **Casos de uso** | Muestra una tarjeta por categoría con su contador y sus primeros casos; al pulsarla se abre una ventana con las tarjetas de sus casos, y un caso abre su lectura y desde ahí «Editar». Busca (tras 300 ms sin teclear) y filtra por categoría y tipo. Las categorías se reordenan arrastrando su tarjeta (sin búsqueda ni filtros activos); «Categorías» abre una ventana para crearlas, renombrarlas, reordenarlas y borrarlas. `+` crea un caso | No borra ni desactiva un caso del sistema, ni cambia su modo (lleva la etiqueta «Sistema»; solo se edita el texto: categoría, título y «cuándo aplica» salen deshabilitados) ni borra una categoría con casos: te dice el motivo. Los casos dentro de una categoría no se reordenan: el servidor no guarda ese orden |
 | **Horario** | Muestra los siete días con su rango o «Cerrado»; «Editar horario» abre una ventana con un interruptor y dos horas por día; las excepciones (días cerrados por fecha) se agregan y se quitan una a una, con confirmación al quitar | No valida las horas: el servidor lo hace y la ventana muestra el motivo sin borrar lo escrito |
 | **Envíos** | Muestra el recargo de contra entrega y el factor volumétrico; «Editar» abre la ventana | El bot no dice el recargo: es un dato interno de la venta (Fase 13) |
+| **Tarifas** | Lista las tarifas de envío en el orden del servidor (primero las nacionales, luego por departamento y ciudad): destino, franja de peso en kilos, rango de precio en pesos, días y contra entrega. «Nueva tarifa» y «Editar» abren una ventana con el alcance (Nacional, Departamento o Ciudad), los selectores de departamento y ciudad (al elegir departamento pide sus ciudades) y el peso en gramos (el máximo vacío es «sin tope»). «Borrar» pide confirmación y dice a qué tarifa caerá el destino. Si no hay ninguna tarifa nacional, un aviso dice que los destinos sin tarifa propia se cotizan como sin cobertura | No valida: lo hace el servidor y la ventana muestra el motivo junto a cada campo (por ejemplo, una franja que se solapa) sin borrar lo escrito. El texto de «a qué cae» es una ayuda calculada con la lista cargada; el bot decide con la regla del servidor. El bot no dice el recargo ni usa texto libre de lugares: se elige por código DANE |
+| **Cobertura** | Lista las zonas sin cobertura («departamento entero» o «departamento / ciudad») con su motivo. «Agregar zona» abre una ventana con el departamento, la ciudad opcional y el motivo (hasta 120 caracteres, solo para el equipo); «Quitar» pide confirmación | Una zona repetida se rechaza y la ventana explica que esa zona ya está excluida. El bot no dice el motivo. Una ciudad excluida no se cotiza aunque tenga tarifa |
 | **Gasto del LLM** | Muestra el techo mensual (editable), el estado del mes y el gasto acumulado (solo lectura) | No deja cambiar el estado: lo escribe el sistema |
 
 Después de cambiar, ordenar o restaurar el estilo, la pantalla te recuerda correr las evals reales antes de que llegue a
 clientes: [cómo se hace](estilo-del-bot.md). **Ayuda de herramientas.** Al editar un caso de intención, bajo «Cuándo aplica» aparecen siete fichas (buscar productos, ver la ficha, cotizar el envío, enviar fotos, guardar los datos del cliente, marcar un lead, avisar a un asesor). Tocar una agrega su frase al texto del campo; son **sugerencias** y **el bot decide** cuándo usar cada capacidad. No aparecen en los casos del sistema. Las fichas viven en `HERRAMIENTAS_DEL_BOT` de `cliente/src/app/areas/asistente/casos/casos.component.ts`: **al sumar una herramienta al agente, agrega su ficha ahí**.
 
-Un caso editado rige en el siguiente mensaje del bot, sin reiniciar; cómo se escribe uno bueno está en [casos del asistente](casos-del-asistente.md). Lo que guardas en «Horario», «Envíos» y «Gasto del LLM» rige desde el siguiente mensaje y la pantalla lo dice: [qué cambia cuándo](configuracion-del-negocio.md).
+Un caso editado rige en el siguiente mensaje del bot, sin reiniciar; cómo se escribe uno bueno está en [casos del asistente](casos-del-asistente.md). Lo que guardas en «Horario», «Envíos», «Tarifas», «Cobertura» y «Gasto del LLM» rige desde el siguiente mensaje y la pantalla lo dice: [qué cambia cuándo](configuracion-del-negocio.md).
 
 El primer mensaje del bot ya no lleva un aviso fijo pegado. El bot se presenta como asistente automatizado y pide la
 aceptación del tratamiento de datos con el caso de uso «Tratamiento de datos» ([casos del asistente](casos-del-asistente.md)):
@@ -122,7 +124,7 @@ menu: [
 | Pie | Muestra el nombre y el rol del usuario y el botón «Cerrar sesión» |
 
 Hoy el menú tiene dos grupos (D7 de la Fase 13a): «Inventario» (área `inventario`, con «Productos») y «Bot» (área
-`asistente`, con «Casos de uso», «Estilo del bot», «Horario», «Envíos» y «Gasto del LLM»). Las tres últimas entradas
+`asistente`, con «Casos de uso», «Estilo del bot», «Horario», «Envíos», «Tarifas», «Cobertura» y «Gasto del LLM»). Las cinco últimas entradas
 apuntan por su ruta a las pantallas del área `configuracion`, que conserva sus rutas (`/configuracion/...`), su guardia
 de rol y `menu: []`: una entrada puede llevar a la ruta de otra área sin importarla. El registro queda
 `[AREA_INVENTARIO, AREA_ASISTENTE, AREA_CONFIGURACION]`.
