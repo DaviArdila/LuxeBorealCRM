@@ -11,3 +11,4 @@ export {
   type ObjetoAlmacenado,
 } from './puertos/almacenamiento.js';
 export { construirCollage, type FotoParaCollage } from './aplicacion/collage.js';
+export { redimensionarFoto } from './aplicacion/redimensionar-foto.js';

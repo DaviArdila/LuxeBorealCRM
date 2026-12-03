@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../../../plataforma/prisma/index.js';
+import { MAX_FOTOS_PRODUCTO, type FotoAdmin } from '../dominio/foto-admin.js';
 import type { ProductoAdmin } from '../dominio/producto-admin.js';
 import type { ProductoNormalizado } from '../dominio/validar-producto.js';
 import type { DatosProductoEditable, RepositorioCatalogoAdmin } from '../puertos/repositorio-catalogo-admin.js';
@@ -99,4 +100,99 @@ export class RepositorioCatalogoAdminPrisma implements RepositorioCatalogoAdmin 
       return aProductoAdmin(fila);
     });
   }
+
+  async listarFotos(productoId: string): Promise<readonly FotoAdmin[]> {
+    if (!PATRON_UUID.test(productoId)) return [];
+    return this.prisma.foto.findMany({ where: { productoId }, orderBy: [{ orden: 'asc' }, { id: 'asc' }], select: SELECCION_FOTO });
+  }
+
+  async agregarFoto(
+    productoId: string,
+    foto: { readonly id: string; readonly claveArchivo: string; readonly angulo: string | null },
+    ahora: Date,
+  ): Promise<FotoAdmin | 'inexistente' | 'limite-fotos'> {
+    if (!PATRON_UUID.test(productoId)) return 'inexistente';
+    return this.prisma.$transaction(async (tx) => {
+      if (!(await bloquearProducto(tx, productoId))) return 'inexistente';
+      const { _count, _max } = await tx.foto.aggregate({ where: { productoId }, _count: { _all: true }, _max: { orden: true } });
+      if (_count._all >= MAX_FOTOS_PRODUCTO) return 'limite-fotos';
+      return tx.foto.create({
+        data: {
+          id: foto.id,
+          productoId,
+          orden: (_max.orden ?? 0) + 1,
+          claveArchivo: foto.claveArchivo,
+          esPortada: _count._all === 0,
+          angulo: foto.angulo,
+          creado: ahora,
+          actualizado: ahora,
+        },
+        select: SELECCION_FOTO,
+      });
+    });
+  }
+
+  async cambiarAngulo(productoId: string, fotoId: string, angulo: string | null, ahora: Date): Promise<readonly FotoAdmin[] | 'inexistente'> {
+    if (!PATRON_UUID.test(productoId) || !PATRON_UUID.test(fotoId)) return 'inexistente';
+    return this.prisma.$transaction(async (tx) => {
+      const { count } = await tx.foto.updateMany({ where: { id: fotoId, productoId }, data: { angulo, actualizado: ahora } });
+      return count === 0 ? 'inexistente' : fotosDe(tx, productoId);
+    });
+  }
+
+  async marcarPortada(productoId: string, fotoId: string, ahora: Date): Promise<readonly FotoAdmin[] | 'inexistente'> {
+    if (!PATRON_UUID.test(productoId) || !PATRON_UUID.test(fotoId)) return 'inexistente';
+    return this.prisma.$transaction(async (tx) => {
+      if (!(await bloquearProducto(tx, productoId))) return 'inexistente';
+      if ((await tx.foto.count({ where: { id: fotoId, productoId } })) === 0) return 'inexistente';
+      await tx.foto.updateMany({ where: { productoId, esPortada: true, id: { not: fotoId } }, data: { esPortada: false, actualizado: ahora } });
+      await tx.foto.updateMany({ where: { id: fotoId, productoId, esPortada: false }, data: { esPortada: true, actualizado: ahora } });
+      return fotosDe(tx, productoId);
+    });
+  }
+
+  async guardarOrden(productoId: string, ids: readonly string[], ahora: Date): Promise<readonly FotoAdmin[] | 'inexistente' | 'orden-invalido'> {
+    if (!PATRON_UUID.test(productoId)) return 'inexistente';
+    return this.prisma.$transaction(async (tx) => {
+      if (!(await bloquearProducto(tx, productoId))) return 'inexistente';
+      const actuales = await tx.foto.findMany({ where: { productoId }, select: { id: true } });
+      const esperados = new Set(actuales.map((foto) => foto.id));
+      if (ids.length !== esperados.size || new Set(ids).size !== ids.length || !ids.every((id) => esperados.has(id))) return 'orden-invalido';
+      for (const [indice, id] of ids.entries()) {
+        await tx.foto.update({ where: { id }, data: { orden: indice + 1, actualizado: ahora } });
+      }
+      return fotosDe(tx, productoId);
+    });
+  }
+
+  async borrarFoto(productoId: string, fotoId: string, ahora: Date): Promise<{ readonly claveArchivo: string } | 'inexistente' | 'sin-fotos'> {
+    if (!PATRON_UUID.test(productoId) || !PATRON_UUID.test(fotoId)) return 'inexistente';
+    return this.prisma.$transaction(async (tx) => {
+      if (!(await bloquearProducto(tx, productoId))) return 'inexistente';
+      const foto = await tx.foto.findFirst({ where: { id: fotoId, productoId }, select: { claveArchivo: true, esPortada: true } });
+      if (foto === null) return 'inexistente';
+      const producto = await tx.producto.findUniqueOrThrow({ where: { id: productoId }, select: { activo: true, _count: { select: { fotos: true } } } });
+      if (producto.activo && producto._count.fotos === 1) return 'sin-fotos';
+      await tx.foto.delete({ where: { id: fotoId } });
+      if (foto.esPortada) {
+        const siguiente = await tx.foto.findFirst({ where: { productoId }, orderBy: [{ orden: 'asc' }, { id: 'asc' }], select: { id: true } });
+        if (siguiente !== null) await tx.foto.update({ where: { id: siguiente.id }, data: { esPortada: true, actualizado: ahora } });
+      }
+      return { claveArchivo: foto.claveArchivo };
+    });
+  }
+}
+
+const SELECCION_FOTO = { id: true, productoId: true, orden: true, esPortada: true, angulo: true, claveArchivo: true } as const;
+
+type Transaccion = Parameters<Parameters<PrismaService['$transaction']>[0]>[0];
+
+/** Serializa las escrituras de fotos de un mismo producto (límite de 6, portada única): bloquea su fila hasta cerrar la transacción. */
+async function bloquearProducto(tx: Transaccion, productoId: string): Promise<boolean> {
+  const filas = await tx.$queryRaw<readonly { readonly id: string }[]>`SELECT id FROM producto WHERE id = ${productoId}::uuid FOR UPDATE`;
+  return filas.length > 0;
+}
+
+function fotosDe(tx: Transaccion, productoId: string): Promise<readonly FotoAdmin[]> {
+  return tx.foto.findMany({ where: { productoId }, orderBy: [{ orden: 'asc' }, { id: 'asc' }], select: SELECCION_FOTO });
 }
