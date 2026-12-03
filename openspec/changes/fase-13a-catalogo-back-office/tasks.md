@@ -25,11 +25,11 @@ Cada rama sale de la anterior; el PR de cada una apunta a la anterior (`stacked-
 
 ## Tareas
 
-- [ ] **T1 — Validación y creación de productos (CAT15, CAT16).** `dominio/validar-producto.ts` con las reglas del
+- [x] **T1 — Validación y creación de productos (CAT15, CAT16).** `dominio/validar-producto.ts` con las reglas del
   importador y `validar-catalogo.ts` llamándola (D2); puerto `RepositorioCatalogoAdmin` y su adaptador Prisma; caso de
   uso `CrearProducto` (inactivo, SKU en mayúsculas, `409 sku-duplicado`, `422 producto-invalido`). RED: unit de CAT15,
   incluido el escenario del importador, e integración de CAT16 contra Postgres. Ruta: inline.
-- [ ] **T2 — Edición, activación y caché (CAT17, CAT18).** `EditarProducto` con bloqueo optimista por `actualizado` (D3),
+- [x] **T2 — Edición, activación y caché (CAT17, CAT18).** `EditarProducto` con bloqueo optimista por `actualizado` (D3),
   SKU inmutable, `producto-sin-fotos` al activar, invalidación de la caché tras confirmar con `warn` si Redis falla (D6).
   RED: escenarios de CAT17 y CAT18 en integración (Postgres y Redis reales). Ruta: inline.
 - [ ] **T3 — Fotos (CAT19, CAT20, MED6).** `redimensionarFoto` pasa a `medios` y el importador la importa de allí;
@@ -56,3 +56,13 @@ Cada rama sale de la anterior; el PR de cada una apunta a la anterior (`stacked-
 ## Evidencia
 
 (Se llena al implementar: RED observado, GREEN, commit y CI de cada tarea.)
+
+- **T1** (`cc17c44`). RED: `validar-producto.spec.ts` falló por módulo inexistente; la integración de CAT16 se escribió con el
+  código ya presente, y se comprobó con mutaciones (activo `true` y sin captura de `P2002`: fallan 3 de 5). GREEN: unit
+  `validar-producto` y `validar-catalogo` (el importador conserva columnas, filas y mensajes), integración
+  `administracion-productos.spec.ts` 5/5. Desviación: los errores de dominio son uniones `{ ok: false, razon }` como en el
+  asistente (`AdministrarCasos`); el mapeo a RFC 9457 es de T4.
+- **T2** (`02af8ef`). RED: `edicion-productos.spec.ts` falló por `editar-producto.js` inexistente. GREEN: 12/12 contra Postgres y
+  Redis reales (CAT17, CAT18, `actualizado` en crear/editar/activar/desactivar, concurrencia); mutaciones sin `actualizado`
+  en el `where`, sin chequeo de fotos y sin invalidación hacen fallar 5 tests. Batería: lint, typecheck, fronteras,
+  `npm test` (1841) y `test:integracion` (513) en verde.
