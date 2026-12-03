@@ -1,8 +1,9 @@
-# Productos y fotos del catálogo
+# Productos, fotos, tarifas y cobertura del catálogo
 
-**Resumen.** Desde la Fase 13a los productos se crean, editan, activan y fotografían en el back office, en **Inventario →
-Productos**. El admin escribe; el asesor solo mira. Lo que guardas lo ve el bot en su **siguiente mensaje**, sin reiniciar
-ni desplegar.
+**Resumen.** Los productos se crean, editan, activan y fotografían en el back office, en **Inventario → Productos**
+(Fase 13a). Las tarifas de envío y las zonas sin cobertura se cargan en **Bot → Tarifas** y **Bot → Cobertura** (Fase
+13b). El admin escribe; el asesor solo mira productos y no ve tarifas ni cobertura. Lo que guardas lo ve el bot en su
+**siguiente mensaje**, sin reiniciar ni desplegar. Google Sheets y `catalogo:importar` ya no existen.
 
 ## Quién puede qué
 
@@ -74,8 +75,64 @@ queda guardado igual, el servidor deja un aviso en los logs y la copia vieja cad
 | `413 archivo-muy-grande` | Pesa más de 10 MB | Reduce el archivo |
 | El producto activo no sale en el bot | Pasó menos de un instante, o Redis falló al invalidar | Espera hasta 5 minutos y revisa los logs del servicio |
 
+## Tarifas de envío
+
+**Bot → Tarifas** (solo `admin`). Una tarifa dice cuánto cuesta y cuánto tarda el envío a un destino para una franja de
+peso.
+
+| Campo | Regla |
+|---|---|
+| Alcance | **Nacional** (sin lugar), **Departamento** o **Ciudad** (de ese departamento). Los lugares se eligen de una lista por código DANE |
+| Peso mínimo y máximo | Gramos enteros; el máximo vacío es «sin tope» |
+| Rango de precio | Pesos enteros mayores que 0; el mínimo no puede superar al máximo |
+| Días | Enteros desde 0; el mínimo no puede superar al máximo |
+| Contra entrega | Si ese destino la admite |
+
+### Cómo elige el bot la tarifa
+
+Primero mira si el destino está **excluido** en Cobertura: si lo está, no cotiza, aunque tenga tarifa. Si no, busca la
+tarifa más específica que cubra el peso del pedido:
+
+1. la de la **ciudad**;
+2. si no hay, la de su **departamento**;
+3. si no hay, la **nacional**.
+
+Dentro de un mismo destino, las franjas de peso **no pueden solaparse** (los extremos cuentan: 0-5000 y 5000-8000 chocan;
+0-5000 y 5001-8000 conviven). Para cambiar una franja sin chocar contigo misma, edita la tarifa en lugar de crear otra.
+
+### Sin tarifa nacional
+
+Un destino sin tarifa propia ni de su departamento solo puede caer a la nacional. Si no existe ninguna, el bot lo trata
+como **sin cobertura**. La pantalla lo avisa arriba de la lista: carga siempre una tarifa nacional.
+
+### Borrar una tarifa
+
+La confirmación dice a qué tarifa caerá ese destino (por ejemplo, Medellín pasa a usar la de Antioquia). Ese texto es una
+ayuda calculada con la lista cargada; el bot decide con la regla del servidor.
+
+## Cobertura
+
+**Bot → Cobertura** (solo `admin`) lista las zonas a las que **no** se envía: un departamento entero o una ciudad. El
+motivo es opcional (hasta 120 caracteres), es solo para el equipo y el bot no lo dice. Una zona repetida se rechaza con
+`409 zona-duplicada`; quitarla devuelve la cobertura y el destino vuelve a cotizarse con su tarifa.
+
+## Catálogo de ejemplo para desarrollo
+
+En una base de desarrollo vacía, `npm run catalogo:ejemplo` (dentro de `servicio/`) carga los productos, fotos, tarifas y
+zonas de `servicio/datos-desarrollo/catalogo/ejemplo.json` con los mismos casos de uso que la interfaz. Se niega si ya hay
+productos o si corre en producción. Detalle en [datos de desarrollo](../../servicio/datos-desarrollo/README.md).
+
+## Si algo de tarifas o cobertura falla
+
+| Ves | Qué pasó | Qué hacer |
+|---|---|---|
+| `422 tarifa-invalida` | Un rango invertido, una ciudad de otro departamento o una franja que se solapa | La ventana muestra el motivo junto al campo; corrígelo |
+| `404 tarifa-no-encontrada` | Otra persona la borró | Recarga la lista |
+| `409 zona-duplicada` | Esa zona ya está excluida | No hace falta agregarla |
+| `422 zona-invalida` | La ciudad no es del departamento elegido | Elige de nuevo el par |
+| El bot dice «sin cobertura» en todas partes | No hay tarifa nacional | Crea una (el aviso de la pantalla lo señala) |
+
 ## Qué sigue
 
-La Fase 13b retiró el importador, Google Sheets y el collage, y agregó las pantallas de tarifas y zonas sin cobertura. El
-stock llega en la 13c. Este mismo camino (API de admin) es el que usa la pantalla; el contrato está en `openapi/openapi.json`
+El stock llega en la 13c. Este mismo camino (API de admin) es el que usa la pantalla; el contrato está en `openapi/openapi.json`
 y la guía del cliente en [cliente del back office](cliente-back-office.md).
