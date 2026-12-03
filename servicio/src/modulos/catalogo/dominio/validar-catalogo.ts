@@ -28,6 +28,7 @@
 import { ANGULOS_FOTO, esAnguloFoto, type AnguloFoto } from './angulo-foto.js';
 import { validarProducto } from './validar-producto.js';
 import { resolverLugar, type CatalogoLugares } from './resolver-lugar.js';
+import { seSolapan, type FranjaPeso } from './validar-tarifa.js'; // CAT23: la regla de solape vive en la validación de tarifas (13b D1)
 
 export type NombrePestana = 'productos' | 'tarifas' | 'cobertura' | 'parametros' | 'excepciones_horario';
 
@@ -345,17 +346,6 @@ function resolverDestino(
     return null;
   }
   return resuelto;
-}
-
-interface FranjaPeso {
-  readonly min: number;
-  readonly max: number | null;
-}
-
-function seSolapan(a: FranjaPeso, b: FranjaPeso): boolean {
-  const maxA = a.max ?? Infinity;
-  const maxB = b.max ?? Infinity;
-  return a.min <= maxB && b.min <= maxA;
 }
 
 function validarTarifas(
