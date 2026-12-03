@@ -181,9 +181,12 @@ describe('Subir fotos contra Postgres y MinIO (Fase 13a, T3, integración)', () 
     expect(resultados.filter((r) => r.ok)).toHaveLength(1);
     expect(resultados.filter((r) => !r.ok && r.razon === 'limite-fotos')).toHaveLength(1);
     expect(await contexto.prisma.foto.count({ where: { productoId: creado.id } })).toBe(6);
-    expect(guardar).toHaveBeenCalledTimes(2);
-    expect(eliminar).toHaveBeenCalledTimes(1);
-    expect(guardar.mock.calls.map((llamada) => llamada[0])).toContain(eliminar.mock.calls[0]?.[0]);
+    // El intercalado no es determinista: si una subida confirma antes de que la otra cuente las fotos, la segunda corta
+    // antes de guardar el objeto. En los dos órdenes queda exactamente un objeto neto y solo se borra lo que se guardó.
+    const guardadas = guardar.mock.calls.map((llamada) => llamada[0]);
+    const eliminadas = eliminar.mock.calls.map((llamada) => llamada[0]);
+    expect(guardadas.length - eliminadas.length).toBe(1);
+    for (const clave of eliminadas) expect(guardadas).toContain(clave);
   });
 
   it('CAT19 — Un ángulo desconocido se rechaza y nombra los admitidos', async () => {

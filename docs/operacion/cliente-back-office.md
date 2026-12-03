@@ -1,7 +1,7 @@
 # El cliente del back office
 
 **Resumen.** El cliente es una app web (Angular 22 con Angular Material) que vive en `cliente/` y habla con la API por el contrato. Hoy tiene
-cinco pantallas: iniciar sesión, **Casos de uso**, **Estilo del bot** y, en el grupo «Configuración», **Horario**, **Envíos** y **Gasto del LLM** (todas menos entrar, solo para el rol `admin`). En desarrollo se
+siete pantallas en dos grupos del menú: «Inventario», con **Productos** (la ven `admin` y `asesor`; solo el admin la edita), y «Bot», con **Casos de uso**, **Estilo del bot**, **Horario**, **Envíos** y **Gasto del LLM** (solo para el rol `admin`), más la de iniciar sesión. En desarrollo se
 levantan la API (`servicio/`) y el cliente, y el navegador ve un solo origen. Qué se decidió y por qué:
 [ADR-0022](../adr/0022-cliente-angular-en-el-repo.md) y [ADR-0023](../adr/0023-estructura-servicio-y-cliente.md).
 
@@ -37,6 +37,7 @@ el navegador ve un solo origen y no hace falta publicar la API. El host permitid
 | Pantalla | Qué hace | Qué no hace |
 |---|---|---|
 | **Entrar** | Correo y contraseña. Tras varios fallos seguidos pide esperar y deshabilita el botón | No guarda el correo ni la contraseña en el navegador |
+| **Productos** | Lista paginada de los productos del catálogo: portada, nombre, SKU, precio en pesos, cantidad de fotos y estado. Busca (tras 300 ms sin teclear) y filtra por estado. El admin crea con «Nuevo producto», edita con «Editar» (el SKU solo se escribe al crear) y activa o desactiva desde la fila; la ventana de un producto existente trae su galería de fotos: sube varias a la vez (arrastrando o eligiendo; se envían una por una y el error de un archivo no frena a los demás), marca la portada, reordena, elige el ángulo y borra con confirmación. Muestra un aviso fijo: «Desde ahora los productos se administran aquí; no corras `catalogo:importar`» | El asesor solo ve la lista, sin controles de escritura. No deja activar un producto sin fotos ni dejar sin fotos a uno activo (te dice qué falta). Si otra persona cambió el producto mientras lo editabas, avisa y ofrece «Recargar producto». Solo se admiten fotos JPEG, PNG o WebP de hasta 10 MB y 6 por producto. El progreso de cada foto es «Subiendo…», «Lista» o su error, no un porcentaje. No toca el stock (llega en la 13c) |
 | **Estilo del bot** | Muestra las secciones como tarjetas en su orden, con su largo y, en la cabecera, un contador del total contra el tope. El buscador (bajo la cabecera) filtra por título o texto. Cada tarjeta se enciende o apaga con su interruptor y se reordena arrastrándola (o con «Posición» en la edición); al pulsarla se abre su lectura (texto completo, largo y estado) y desde ahí «Editar». `+` crea una sección. Muestra la versión vigente y su origen; «Historial» abre una ventana para restaurar una versión anterior, que reemplaza las secciones | No valida el texto: lo rechaza el servidor y te dice el motivo dentro de la ventana, sin borrar lo que escribiste. Si otra persona cambió la sección mientras la editabas, recarga la lista y te pide revisar y volver a guardar. No hay borrar: se apaga |
 | **Casos de uso** | Muestra una tarjeta por categoría con su contador y sus primeros casos; al pulsarla se abre una ventana con las tarjetas de sus casos, y un caso abre su lectura y desde ahí «Editar». Busca (tras 300 ms sin teclear) y filtra por categoría y tipo. Las categorías se reordenan arrastrando su tarjeta (sin búsqueda ni filtros activos); «Categorías» abre una ventana para crearlas, renombrarlas, reordenarlas y borrarlas. `+` crea un caso | No borra ni desactiva un caso del sistema, ni cambia su modo (lleva la etiqueta «Sistema»; solo se edita el texto: categoría, título y «cuándo aplica» salen deshabilitados) ni borra una categoría con casos: te dice el motivo. Los casos dentro de una categoría no se reordenan: el servidor no guarda ese orden |
 | **Horario** | Muestra los siete días con su rango o «Cerrado»; «Editar horario» abre una ventana con un interruptor y dos horas por día; las excepciones (días cerrados por fecha) se agregan y se quitan una a una, con confirmación al quitar | No valida las horas: el servidor lo hace y la ventana muestra el motivo sin borrar lo escrito |
@@ -46,7 +47,7 @@ el navegador ve un solo origen y no hace falta publicar la API. El host permitid
 Después de cambiar, ordenar o restaurar el estilo, la pantalla te recuerda correr las evals reales antes de que llegue a
 clientes: [cómo se hace](estilo-del-bot.md). **Ayuda de herramientas.** Al editar un caso de intención, bajo «Cuándo aplica» aparecen siete fichas (buscar productos, ver la ficha, cotizar el envío, enviar fotos, guardar los datos del cliente, marcar un lead, avisar a un asesor). Tocar una agrega su frase al texto del campo; son **sugerencias** y **el bot decide** cuándo usar cada capacidad. No aparecen en los casos del sistema. Las fichas viven en `HERRAMIENTAS_DEL_BOT` de `cliente/src/app/areas/asistente/casos/casos.component.ts`: **al sumar una herramienta al agente, agrega su ficha ahí**.
 
-Un caso editado rige en el siguiente mensaje del bot, sin reiniciar; cómo se escribe uno bueno está en [casos del asistente](casos-del-asistente.md). Lo que guardas en «Configuración» rige desde el siguiente mensaje y la pantalla lo dice: [qué cambia cuándo](configuracion-del-negocio.md).
+Un caso editado rige en el siguiente mensaje del bot, sin reiniciar; cómo se escribe uno bueno está en [casos del asistente](casos-del-asistente.md). Lo que guardas en «Horario», «Envíos» y «Gasto del LLM» rige desde el siguiente mensaje y la pantalla lo dice: [qué cambia cuándo](configuracion-del-negocio.md).
 
 El primer mensaje del bot ya no lleva un aviso fijo pegado. El bot se presenta como asistente automatizado y pide la
 aceptación del tratamiento de datos con el caso de uso «Tratamiento de datos» ([casos del asistente](casos-del-asistente.md)):
@@ -65,8 +66,8 @@ existe: la migración de la Fase 12d lo convirtió en este caso conservando tu t
 | «Casos de uso» sale vacía | Todavía no corriste la semilla | `npm --prefix servicio run casos:sembrar` crea los casos del sistema con su texto de respaldo y las categorías iniciales; es idempotente |
 | El cliente no llega a la API | La API no está arriba o el puerto del proxy no coincide | Revisa el paso 6 y `cliente/proxy.conf.json` |
 
-Un usuario `asesor` entra, pero no ve ninguna pantalla de administración y, si abre la dirección a mano, vuelve al
-inicio. Aunque se la sepa, el servidor le responde `403`: el menú solo refleja lo que el servidor permite.
+Un usuario `asesor` entra y solo ve «Inventario» (la lista de productos, sin controles de escritura); si abre a mano la
+dirección de una pantalla del grupo «Bot», vuelve al inicio. Aunque se la sepa, el servidor le responde `403`: el menú solo refleja lo que el servidor permite.
 
 ## Comandos del cliente
 
@@ -101,8 +102,8 @@ El menú de la izquierda se arma solo desde `DefinicionArea.menu`. Cada entrada 
 ```ts
 menu: [
   {
-    titulo: 'Asistente',
-    icono: 'forum',
+    titulo: 'Bot',
+    icono: 'smart_toy',
     roles: ['admin'],
     hijos: [
       { titulo: 'Casos de uso', ruta: '/asistente/casos', roles: ['admin'], icono: 'list_alt' },
@@ -119,6 +120,12 @@ menu: [
 | Riel que se expande | En un escritorio el menú es un riel fijo de solo íconos (4.5 rem): el ícono del logo, el de cada grupo o pantalla y el de cerrar sesión; los textos se ocultan y nada desborda a lo ancho. Al pasar el mouse o con el foco del teclado se expande a 16 rem por encima del contenido, sin empujarlo, y se contrae al salir. No hay botón de compactar ni preferencia guardada |
 | En un teléfono | A 640 px o menos el menú es un cajón: arranca cerrado, se abre con el botón de la barra mínima (hamburguesa y logo) y se cierra al elegir una pantalla |
 | Pie | Muestra el nombre y el rol del usuario y el botón «Cerrar sesión» |
+
+Hoy el menú tiene dos grupos (D7 de la Fase 13a): «Inventario» (área `inventario`, con «Productos») y «Bot» (área
+`asistente`, con «Casos de uso», «Estilo del bot», «Horario», «Envíos» y «Gasto del LLM»). Las tres últimas entradas
+apuntan por su ruta a las pantallas del área `configuracion`, que conserva sus rutas (`/configuracion/...`), su guardia
+de rol y `menu: []`: una entrada puede llevar a la ruta de otra área sin importarla. El registro queda
+`[AREA_INVENTARIO, AREA_ASISTENTE, AREA_CONFIGURACION]`.
 
 Todo se maneja con teclado: cada grupo es un botón con `aria-expanded` y el foco se ve. Un ícono sin `icono` propio usa el
 del área (o el del grupo, en un hijo).
@@ -173,5 +180,5 @@ con el framework).
 
 - **Producción.** Cómo se sirve el cliente bajo el mismo dominio de la API se decide en la Fase 09b (P55). Hasta
   entonces el cliente solo corre en local.
-- **Más pantallas.** El perfil del bot, los escenarios, el inventario y las ventas llegan en fases siguientes, como
+- **Más pantallas.** El perfil del bot, los escenarios, el stock y las ventas llegan en fases siguientes, como
   áreas nuevas.

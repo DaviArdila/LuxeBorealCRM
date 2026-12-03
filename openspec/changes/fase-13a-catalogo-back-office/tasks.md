@@ -39,12 +39,12 @@ Cada rama sale de la anterior; el PR de cada una apunta a la anterior (`stacked-
   `FileInterceptor` (D4), listado paginado con búsqueda sin tildes, roles (`admin`, `asesor` en lectura) y contrato
   regenerado (`contrato:generar`, `contrato:deriva`, `contrato:lint`, `contrato:diff`). RED: e2e de CAT21 y CAT22 y de los
   errores RFC 9457 de CAT16, CAT17, CAT19 y CAT20 (incluido `413`). Ruta: inline.
-- [ ] **T5 — Cliente: área Inventario y «Productos» (SHL13).** Cliente HTTP regenerado (`api:generar`), área con roles,
+- [x] **T5 — Cliente: área Inventario y «Productos» (SHL13).** Cliente HTTP regenerado (`api:generar`), área con roles,
   lista con buscador y filtro de estado, ventana de edición con errores por campo, aviso de edición ajena y aviso de no
   correr el importador. RED: tests de componente de SHL13. Ruta: inline.
-- [ ] **T6 — Cliente: galería de fotos (SHL14).** Subida múltiple con progreso y error por archivo, orden, portada,
+- [x] **T6 — Cliente: galería de fotos (SHL14).** Subida múltiple con progreso y error por archivo, orden, portada,
   ángulo y borrado con confirmación. RED: tests de componente de SHL14. Ruta: inline.
-- [ ] **T7 — Cliente: menú en dos grupos (SHL15, SHL11).** Área `asistente` titulada «Bot» con las cinco entradas,
+- [x] **T7 — Cliente: menú en dos grupos (SHL15, SHL11).** Área `asistente` titulada «Bot» con las cinco entradas,
   `configuracion` con `menu: []` (D7). RED: tests de SHL15 y del escenario modificado de SHL11. Ruta: inline.
 - [ ] **T8 — Cierre.** e2e de punta a punta: crear un producto por la API, subirle una foto, activarlo y verlo en el
   catálogo compacto y en la ficha del bot (CAT18); guía `docs/operacion/catalogo.md` (con el aviso de no correr el
@@ -79,3 +79,18 @@ Cada rama sale de la anterior; el PR de cada una apunta a la anterior (`stacked-
   errores) y `contrato:diff` (sin cambios incompatibles). Desviaciones: nueve códigos nuevos en `catalogo-codigos.ts` (los ocho
   de la spec y `orden-fotos-invalido`); el `@Body` de la subida no lleva esquema de zod porque taparía el multipart del
   contrato, así que `angulo` se valida con `safeParse`; el e2e usa el almacenamiento en memoria.
+- **T5** (`baf94d8`). RED: `productos.component.spec.ts` falló al compilar por `./productos.component` inexistente. GREEN: 8 tests
+  de SHL13 (crear, motivo por campo, edición ajena con recarga, activar sin fotos, SKU deshabilitado, buscar, asesor sin
+  controles, lista con precio en pesos y aviso del importador) y el del registro; `npm test` 209/209. Desviaciones: el motivo
+  por campo sale del `detail` del 422 (`campo: motivo`), porque `errores[].problema` llega redactado como «valor»; «Editar»
+  lee el producto con `obtenerProducto` para traer `actualizado` y las fotos; el paginador de Material se traduce a español.
+- **T6** (`27f6fa5`, ajuste `da3b19a`). RED: `galeria-fotos.component.spec.ts` falló al compilar por el componente inexistente.
+  GREEN: 7 tests de SHL14 (tres fotos a la vez, una rechazada sin frenar a las demás, errores por código, portada y orden,
+  ángulo, borrar con confirmación y cancelar) más el de la ventana del producto. Desviaciones: el cliente HTTP generado no
+  reporta progreso, así que cada archivo muestra «Subiendo…», «Lista» o su error (barra indeterminada), no un porcentaje; el
+  orden se cambia con «Mover antes/después» (sin arrastrar); la prueba SHL8 de `herramientas/` obligó a elegir el ángulo con
+  un menú y a crear la entrada de archivos en código, no en la plantilla.
+- **T7** (`76b99e1`). RED: 2 de 4 tests de `shell/menu-registro.spec.ts` fallaron (grupos y rutas del menú con el registro real).
+  GREEN: SHL15 (admin, rutas de Configuración, asesor), SHL11 modificado «Un asesor no ve las pantallas de configuración» y
+  tres de navegación en `app.routes.spec.ts`; `registro.spec.ts` ajustado a los grupos nuevos. Batería:
+  `npm --prefix cliente run ci` (lint, 224 tests, 22 de herramientas, build, `api:deriva`) y `npm run commits` en verde.
