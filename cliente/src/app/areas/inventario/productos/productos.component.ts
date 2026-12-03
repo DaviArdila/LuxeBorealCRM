@@ -8,6 +8,7 @@ import { MatOption, MatSelect } from '@angular/material/select';
 import { AvisoComponent } from '../../../compartido/aviso.component';
 import { CabeceraPaginaComponent } from '../../../compartido/cabecera-pagina.component';
 import { DialogoEdicionComponent } from '../../../compartido/dialogo-edicion.component';
+import { GaleriaFotosComponent } from './galeria-fotos.component';
 import { leerProblema } from '../../../nucleo/problema';
 import { SesionServicio } from '../../../nucleo/sesion.servicio';
 import {
@@ -98,6 +99,7 @@ function motivosPorCampo(detalle: string | undefined): Record<string, string> {
     AvisoComponent,
     CabeceraPaginaComponent,
     DialogoEdicionComponent,
+    GaleriaFotosComponent,
     MatButton,
     MatFormField,
     MatHint,
@@ -277,6 +279,9 @@ function motivosPorCampo(detalle: string | undefined): Record<string, string> {
         @if (errores()[campo]; as texto) {
           <p class="error-campo" role="alert" [attr.data-error]="campo">{{ texto }}</p>
         }
+      }
+      @if (existente(); as abierto) {
+        <app-galeria-fotos [productoId]="abierto.id" [fotosIniciales]="abierto.fotos" (cambio)="recargarLista()" />
       }
     </app-dialogo-edicion>
   `,
@@ -553,7 +558,7 @@ export class ProductosComponent {
     };
   }
 
-  private async recargarLista(): Promise<void> {
+  protected async recargarLista(): Promise<void> {
     try {
       await this.servicio.cargar({ buscar: this.busqueda(), activo: this.estadoFiltro(), pagina: this.pagina() });
     } catch (error) {

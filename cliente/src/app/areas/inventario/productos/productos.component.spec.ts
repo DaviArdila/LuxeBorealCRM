@@ -185,6 +185,27 @@ describe('SHL13 — Pantalla «Productos»', () => {
     expect(sku.disabled).toBe(true);
   });
 
+  it('SHL14 — La ventana de un producto existente muestra sus fotos y la de uno nuevo no', async () => {
+    const { fixture, control, el } = await abrir();
+    el.querySelector<HTMLButtonElement>('[data-accion="editar"]')!.click();
+    await asentar(fixture);
+    control
+      .expectOne((p) => p.method === 'GET' && p.url === `${URL}/p1`)
+      .flush(detalle({ fotos: [{ id: 'f1', orden: 1, esPortada: true, angulo: null, url: '/medios/f1.jpg' }] }));
+    await asentar(fixture);
+
+    const dialogo = document.querySelector('mat-dialog-container')!;
+    expect(dialogo.querySelector('[data-foto="f1"]')!.textContent).toContain('Portada');
+    boton('Cancelar').click();
+    await asentar(fixture);
+    boton('Confirmar').click();
+    await asentar(fixture);
+
+    boton('Nuevo producto').click();
+    await asentar(fixture);
+    expect(document.querySelector('app-galeria-fotos')).toBeNull();
+  });
+
   it('SHL13 — Buscar filtra la lista', async () => {
     const { fixture, control, el } = await abrir();
     const buscador = el.querySelector<HTMLInputElement>('[data-campo="buscar"]')!;
