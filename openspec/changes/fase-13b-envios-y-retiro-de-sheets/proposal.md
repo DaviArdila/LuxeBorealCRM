@@ -2,7 +2,7 @@
 
 - Change: `fase-13b-envios-y-retiro-de-sheets` · Fase de la hoja de ruta: **13b** · Rama:
   `fase-13b-envios-y-retiro-de-sheets`
-- Fecha: 2026-12-03 · Estado: **spec en revisión** (solo el dueño la pasa a `aprobada`)
+- Fecha: 2026-12-03 · Estado: **aprobada** (2026-12-03, el dueño)
 - Depende de: **13a cerrada** (productos y fotos ya se administran en la interfaz).
 - Absorbe la antigua **Fase 15 (Tarifas y cobertura)** (P83).
 - ADR: [0015](../../../docs/adr/0015-importacion-por-archivo-con-exportacion-previa.md) (la base es la fuente de verdad).
@@ -91,6 +91,6 @@ retiro (T6) devuelve el importador tal como quedó tras la 13a. Si el dueño apr
 
 | # | Pregunta | Recomendación | Bloquea |
 |---|---|---|---|
-| Q1 | ¿Se borran las columnas `producto.clave_collage` y `producto.fotos_hash`, que quedan sin uso al retirar el collage y el importador? | **Sí, en esta fase**, con una migración propia en T6. Es esquema: solo con tu decisión | No (default: se conservan) |
+| Q1 | ¿Se borran las columnas `producto.clave_collage` y `producto.fotos_hash`, que quedan sin uso al retirar el collage y el importador? | **Sí, en esta fase**, con una migración propia en T6. Es esquema: solo con tu decisión | **Decidida: sí** (2026-12-03, el dueño aprobó las recomendaciones) |
 | Q2 | ¿Cómo se cargan los datos de ejemplo en desarrollo sin el importador? | **Un comando solo para desarrollo**, `npm run catalogo:ejemplo`, que crea los 17 productos, sus fotos, las tarifas y la cobertura de ejemplo con los mismos casos de uso de la interfaz, y se niega si ya hay productos o si corre en producción | No (default aplicado) |
 | Q3 | ¿Editar una tarifa reemplaza todos sus campos? | **Sí**: la ventana manda la tarifa completa y se valida entera; no hace falta control de edición simultánea porque son pocas filas y solo las toca el admin | No (default aplicado) |

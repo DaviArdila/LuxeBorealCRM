@@ -1,8 +1,7 @@
 # Proposal: Fase 13a — Productos y fotos en el back office
 
 - Change: `fase-13a-catalogo-back-office` · Fase de la hoja de ruta: **13a** · Rama: `fase-13a-catalogo-back-office`
-- Fecha: 2026-11-01, **reescrita el 2026-12-03** con el alcance recortado (P83) · Estado: **spec en revisión** (solo
-  el dueño la pasa a `aprobada`)
+- Fecha: 2026-11-01, **reescrita el 2026-12-03** con el alcance recortado (P83) · Estado: **aprobada** (2026-12-03, el dueño)
 - Depende de: **12d cerrada**. La sigue la **13b** (tarifas, cobertura y retiro de Google Sheets).
 - ADR: [0015](../../../docs/adr/0015-importacion-por-archivo-con-exportacion-previa.md) (la base es la fuente de verdad).
   Se apoya en 0021 (sesión y roles), 0022 (cliente Angular) y 0023 (estructura).
