@@ -96,8 +96,6 @@ tarifas estimadas), **atención** (contacto, conversación, lead, horario), **op
 | `peso_gramos`, `largo_mm`, `ancho_mm`, `alto_mm` | int | sí | peso facturable (§4) |
 | `stock` | int | no | default 0; **caché** del ledger, se escribe en la misma transacción que el movimiento |
 | `stock_minimo` | int | no | default 0; alerta en el back office |
-| `clave_collage` | text | sí | archivo del collage pregenerado |
-| `fotos_hash` | text | sí | evita regenerar fotos sin cambios al importar |
 | `creado`, `actualizado` | timestamptz | no | |
 
 Índices: `activo`, `categoria_id`.
@@ -414,7 +412,7 @@ historial.
 | 7 | `contacto` y `evento_fuera_cobertura` guardan el texto del cliente + el código DANE traducido | El LLM nunca produce códigos; el backend traduce | P4 |
 | 8 | `parametro.valor` jsonb | Hoy el horario es JSON dentro de un texto y los números son texto | revisión 2.4 |
 | 9 | `movimiento_inventario.origen` + `usuario_id` opcional | Movimientos automáticos sin usuario humano | revisión 2.6 |
-| 10 | `foto.clave_archivo`, `producto.clave_collage` | No atarse a disco local | revisión 2.7 |
+| 10 | `foto.clave_archivo` | No atarse a disco local | revisión 2.7 |
 | 11 | `creado`/`actualizado` donde faltaban | Auditoría básica | revisión 2.8 |
 | 12 | `evento_entrante`, `outbox`, `uso_llm` | Inbox/outbox (A8) y costo por turno | ADR-0004, P9 |
 | 13 | `outbox.clave_idempotencia` (único, `NOT NULL`) | Idempotencia por paso (B5): un `idRespuesta`/`idOperacion` estable entre reintentos evita duplicar el efecto externo | Fase 04, D11, ADR-0004 |

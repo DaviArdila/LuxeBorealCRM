@@ -53,8 +53,6 @@ model Producto {
   altoMm                      Int?                   @map("alto_mm")
   stock                       Int                    @default(0)
   stockMinimo                 Int                    @default(0) @map("stock_minimo")
-  claveCollage                String?                @map("clave_collage")
-  fotosHash                   String?                @map("fotos_hash")
   creado                      DateTime               @default(now()) @db.Timestamptz(3)
   actualizado                 DateTime               @default(now()) @db.Timestamptz(3)
   categoria                   CategoriaProducto?     @relation(fields: [categoriaId], references: [id], onDelete: Restrict)
