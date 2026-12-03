@@ -42,10 +42,11 @@ async function arrancar(): Promise<{ app: NestExpressApplication; servidor: Serv
   configurarAplicacion(aplicacion);
   await aplicacion.init();
   await asegurarConexion(aplicacion.get<ClienteRedis>(REDIS_CLIENTE));
+  const bd = aplicacion.get(PrismaService);
   app = aplicacion;
-  prisma = aplicacion.get(PrismaService);
-  await prisma.producto.deleteMany({ where: { sku: SKU } });
-  return { app: aplicacion, servidor: aplicacion.getHttpServer(), prisma };
+  prisma = bd;
+  await bd.producto.deleteMany({ where: { sku: SKU } });
+  return { app: aplicacion, servidor: aplicacion.getHttpServer(), prisma: bd };
 }
 
 describe('Del back office al bot (Fase 13a, T8, e2e)', () => {
