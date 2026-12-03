@@ -2,19 +2,19 @@
 
 ## Purpose
 
-Las fotos dejan de descargarse desde enlaces (Drive) y pasan a subirse desde el back office (CAT20). El puerto
-`Almacenamiento` (MED1), la lectura por clave (MED10) y el redimensionado (MED6) se conservan; la descarga, la
-idempotencia por enlace, el borrado por posición y el collage se retiran con el importador (P79).
+Las fotos también pueden subirse desde el back office (CAT19). El redimensionado (MED6) pasa a aplicarse a la subida y se
+mueve a `medios` para que lo usen la subida y, hasta la 13b, el importador. La descarga desde enlaces y el collage se
+retiran en la 13b junto con el importador.
 
 ## MODIFIED Requirements
 
 ### Requirement: MED6 — Redimensionamiento de las fotos originales a un límite de tamaño y formato
 
-El sistema MUST redimensionar cada foto **subida desde el back office** para que su lado más largo no supere 1600 píxeles
-(sin agrandar una foto más pequeña), respetando su orientación original, y MUST guardarla como JPEG con calidad 80, antes
-de subirla al almacenamiento.
+El sistema MUST redimensionar cada foto, **subida desde el back office** o descargada por el importador mientras exista,
+para que su lado más largo no supere 1600 píxeles (sin agrandar una foto más pequeña), respetando su orientación
+original, y MUST guardarla como JPEG con calidad 80, antes de subirla al almacenamiento.
 
-(Previously: se aplicaba a cada foto descargada por el importador.)
+(Previously: se aplicaba solo a cada foto descargada por el importador.)
 
 Fase que lo implementa: 03; ajustado por 13a
 
@@ -30,15 +30,3 @@ Fase que lo implementa: 03; ajustado por 13a
 - Dada una foto original de 800×600 píxeles,
 - Cuando se sube esa foto a un producto,
 - Entonces la foto guardada en el almacenamiento conserva sus 800×600 píxeles, sin agrandarse.
-
-## REMOVED Requirements
-
-| Requisito | Motivo | Reemplazado por |
-|---|---|---|
-| MED2 — Conversión de enlaces de Google Drive a URL de descarga directa | Sin descarga desde enlaces | CAT20 |
-| MED3 — Detección de enlace de carpeta de Google Drive | Igual | — |
-| MED4 — Detección de archivo no compartido por magic bytes, no solo por content-type | El contenido se comprueba al subir | CAT20 (`foto-invalida`) |
-| MED5 — Idempotencia de descarga: solo se redescarga si cambió el origen o falta el archivo | Sin descarga | — |
-| MED7 — Borrado de fotos sobrantes de importaciones previas | El borrado es explícito | CAT21 |
-| MED8 — Generación de collage en una grilla según la cantidad de fotos | Se retira el collage | — |
-| MED9 — El collage solo se regenera si hubo fotos nuevas o cambió el hash de enlaces de origen | Igual | — |

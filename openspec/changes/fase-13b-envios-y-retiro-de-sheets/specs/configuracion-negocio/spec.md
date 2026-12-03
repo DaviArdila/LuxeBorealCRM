@@ -15,9 +15,9 @@ que otras fases declaren allí. Escribir una clave fuera del registro MUST recha
 equivocado MUST ignorarse con un aviso y regir el valor por defecto del módulo dueño (comportamiento de hoy). `parametro`
 MUST NOT contener claves `mensaje_*`, `aviso_*`, `politica_*` ni `prompt_estilo*`.
 
-(Previously: además, el importador rechazaba una fila de texto en `parametros.csv`; el importador se retiró en la 13a.)
+(Previously: además, el importador rechazaba una fila de texto en `parametros.csv`; el importador se retiró en la 13b.)
 
-Fase que lo implementa: 12; 12d; 13a (sin importador)
+Fase que lo implementa: 12; 12d; 13b (sin importador)
 
 #### Scenario: Escribir una clave fuera del registro se rechaza
 
