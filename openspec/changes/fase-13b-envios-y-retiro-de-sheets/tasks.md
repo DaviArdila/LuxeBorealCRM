@@ -36,7 +36,7 @@
 - [x] **T5 — Catálogo de ejemplo (CAT27).** `datos-desarrollo/catalogo/ejemplo.json` generado desde los CSV actuales,
   `scripts/catalogo-ejemplo.ts` y `npm run catalogo:ejemplo` (D6); `datos-desarrollo/README.md` al día. RED: integración
   de CAT27 con un servidor de fotos falso. Ruta: inline.
-- [ ] **T6 — Retiro del importador, de Sheets y del collage (D5).** Borra el código, los tests, el comando, las variables
+- [x] **T6 — Retiro del importador, de Sheets y del collage (D5).** Borra el código, los tests, el comando, las variables
   y los CSV; quita el aviso de «Productos» (SHL13 modificado); `.env.example`, README y guías sin el importador; si el
   dueño aprobó Q1, migración propia que borra `clave_collage` y `fotos_hash` (`MODELO_DATOS.md` primero). RED: test de
   fronteras que exige que `catalogo` no exporte `ImportarCatalogo` ni `FUENTE_CATALOGO`, y test de SHL13 sin el aviso.
@@ -75,3 +75,13 @@
   por los plazos de 5 s de pruebas ajenas (15 fallas; `main` sin cambios: 8).
 - Batería: lint, typecheck, fronteras, `contrato:deriva`, `contrato:lint` (0 errores), `contrato:diff`, `commits` y
   `api:deriva` del cliente en verde; unit 1870, integración 550, e2e 166, evals 49 (34 omitidas).
+- **T6** (A `e5515f8`, B `11ee2ea`): RED observado antes del borrado: `test/fronteras/catalogo-sin-importador.spec.ts`
+  fallaba (el índice exportaba `ImportarCatalogo` y `FUENTE_CATALOGO`) y el test de SHL13 fallaba con el aviso
+  «no corras `catalogo:importar`». GREEN: ambos pasan; lint, typecheck y fronteras limpios; unit 1792/1793; integración
+  72 archivos (535 tests; incluye el arnés que migra desde cero con la migración B); e2e 166/166; evals 49 (34 omitidas);
+  `contrato:deriva` y `commits` en verde; cliente `inventario` 16/16 y lint. A borra 4.507 líneas y agrega 58 (101
+  archivos, `size:exception`); B (Q1 aprobada) cambia 4+/5- con `MODELO_DATOS.md` primero y la migración
+  `20261203150000_retira_collage_de_producto`. Desviaciones: `servicio/.env.example` no se pudo leer ni editar (regla de
+  denegación), así que `CATALOGO_SHEET_ID` y `CATALOGO_GENERAR_COLLAGE` siguen ahí y `env-example.spec` falla hasta
+  quitarlos; la dependencia `csv-parse` queda sin uso (el lockfile está fuera de la superficie); `prisma:aplicar` contra la
+  base local no se pudo (no hay base en `localhost:5435`).
