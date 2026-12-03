@@ -35,6 +35,6 @@ Fase que lo implementa: 13b
 
 #### Scenario: GEO1 — Un departamento inexistente responde 404
 
-- Dado el código `99`,
+- Dado el código `98`, que no es de ningún departamento DANE,
 - Cuando se listan sus ciudades,
 - Entonces la respuesta es `404 departamento-no-encontrado`.
