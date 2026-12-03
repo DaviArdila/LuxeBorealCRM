@@ -82,4 +82,32 @@ describe('D9 — app.routes crea una ruta diferida por área del registro dentro
 
     expect(TestBed.inject(Router).url).toBe('/asistente/casos');
   });
+
+  it('SHL15 — Un admin abre /configuracion/horario y ve la pantalla «Horario»', async () => {
+    const control = preparar();
+    const arnes = await navegar('/configuracion/horario', { body: ADMIN });
+    control.match(() => true);
+
+    expect(TestBed.inject(Router).url).toBe('/configuracion/horario');
+    expect((arnes.routeNativeElement as HTMLElement).textContent).toContain('Horario');
+  });
+
+  it('SHL11 — Un asesor que abre /configuracion/horario a mano va al inicio', async () => {
+    preparar();
+
+    await navegar('/configuracion/horario', { body: ASESOR });
+
+    expect(TestBed.inject(Router).url).toBe('/');
+  });
+
+  it('SHL15 — Un asesor que abre /asistente/casos va al inicio y abre /inventario/productos', async () => {
+    const control = preparar();
+
+    await navegar('/asistente/casos', { body: ASESOR });
+    expect(TestBed.inject(Router).url).toBe('/');
+
+    await TestBed.inject(Router).navigateByUrl('/inventario/productos');
+    control.match(() => true);
+    expect(TestBed.inject(Router).url).toBe('/inventario/productos');
+  });
 });

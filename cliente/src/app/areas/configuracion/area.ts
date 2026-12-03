@@ -1,21 +1,14 @@
 import type { DefinicionArea } from '../../nucleo/definicion-area';
 
+/**
+ * Conserva sus rutas y su guardia de rol (solo `admin`); sus pantallas se muestran en el grupo «Bot» del menú
+ * (SHL15, D7), por eso no declara entradas propias.
+ */
 export const AREA_CONFIGURACION: DefinicionArea = {
   id: 'configuracion',
   titulo: 'Configuración',
   icono: 'tune',
   roles: ['admin'],
-  menu: [
-    {
-      titulo: 'Configuración',
-      icono: 'tune',
-      roles: ['admin'],
-      hijos: [
-        { titulo: 'Horario', ruta: '/configuracion/horario', roles: ['admin'], icono: 'schedule' },
-        { titulo: 'Envíos', ruta: '/configuracion/envios', roles: ['admin'], icono: 'local_shipping' },
-        { titulo: 'Gasto del LLM', ruta: '/configuracion/gasto-llm', roles: ['admin'], icono: 'savings' },
-      ],
-    },
-  ],
+  menu: [],
   rutas: () => import('./configuracion.routes').then((modulo) => modulo.CONFIGURACION_ROUTES),
 };
