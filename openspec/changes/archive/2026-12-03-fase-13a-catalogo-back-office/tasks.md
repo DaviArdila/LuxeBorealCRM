@@ -46,7 +46,7 @@ Cada rama sale de la anterior; el PR de cada una apunta a la anterior (`stacked-
   ángulo y borrado con confirmación. RED: tests de componente de SHL14. Ruta: inline.
 - [x] **T7 — Cliente: menú en dos grupos (SHL15, SHL11).** Área `asistente` titulada «Bot» con las cinco entradas,
   `configuracion` con `menu: []` (D7). RED: tests de SHL15 y del escenario modificado de SHL11. Ruta: inline.
-- [ ] **T8 — Cierre.** e2e de punta a punta: crear un producto por la API, subirle una foto, activarlo y verlo en el
+- [x] **T8 — Cierre.** e2e de punta a punta: crear un producto por la API, subirle una foto, activarlo y verlo en el
   catálogo compacto y en la ficha del bot (CAT18); guía `docs/operacion/catalogo.md` (con el aviso de no correr el
   importador hasta la 13b) y fila en el mapa de documentación de `CLAUDE.md`; `docs/operacion/cliente-back-office.md` al
   día; `verify-report.md`; deltas fusionados en `openspec/specs/`; change archivado; `docs/fases/README.md` al día.
@@ -94,3 +94,7 @@ Cada rama sale de la anterior; el PR de cada una apunta a la anterior (`stacked-
   GREEN: SHL15 (admin, rutas de Configuración, asesor), SHL11 modificado «Un asesor no ve las pantallas de configuración» y
   tres de navegación en `app.routes.spec.ts`; `registro.spec.ts` ajustado a los grupos nuevos. Batería:
   `npm --prefix cliente run ci` (lint, 224 tests, 22 de herramientas, build, `api:deriva`) y `npm run commits` en verde.
+- **T8** (commits de `fase-13a-p6-cierre`). e2e de CAT18 de punta a punta (`catalogo-punta-a-punta.e2e-spec.ts`: crear, subir
+  foto, activar y ver el producto en el catálogo compacto y en la ficha del bot, con el catálogo caliente antes de crearlo),
+  guía `docs/operacion/catalogo.md`, fila en el mapa de `CLAUDE.md`, `verify-report.md`, deltas fusionados en
+  `openspec/specs/` y change archivado. `cliente-back-office.md` ya reflejaba el área Inventario y el menú en dos grupos.

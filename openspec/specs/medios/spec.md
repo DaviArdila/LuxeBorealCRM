@@ -151,21 +151,25 @@ de las dos condiciones se cumple, el sistema MUST NOT volver a descargar ni a su
 
 ### Requirement: MED6 — Redimensionamiento de las fotos originales a un límite de tamaño y formato
 
-El sistema MUST redimensionar cada foto descargada para que su lado más largo no supere 1600 píxeles
-(sin agrandar una foto más pequeña), respetando su orientación original, y MUST guardarla como JPEG con
-calidad 80, antes de subirla al almacenamiento.
+El sistema MUST redimensionar cada foto, **subida desde el back office** o descargada por el importador mientras exista,
+para que su lado más largo no supere 1600 píxeles (sin agrandar una foto más pequeña), respetando su orientación
+original, y MUST guardarla como JPEG con calidad 80, antes de subirla al almacenamiento.
+
+(Previously: se aplicaba solo a cada foto descargada por el importador.)
+
+Fase que lo implementa: 03; ajustado por 13a
 
 #### Scenario: Una foto más grande que el límite se reduce a 1600 píxeles de lado más largo
 
 - Dada una foto original de 3000×2000 píxeles,
-- Cuando se procesa esa foto para importar,
-- Entonces la foto guardada en el almacenamiento tiene 1600 píxeles en su lado más largo, en formato
-  JPEG, sin haberse agrandado.
+- Cuando se sube esa foto a un producto,
+- Entonces la foto guardada en el almacenamiento tiene 1600 píxeles en su lado más largo, en formato JPEG, sin haberse
+  agrandado.
 
 #### Scenario: Una foto más pequeña que el límite no se agranda
 
 - Dada una foto original de 800×600 píxeles,
-- Cuando se procesa esa foto para importar,
+- Cuando se sube esa foto a un producto,
 - Entonces la foto guardada en el almacenamiento conserva sus 800×600 píxeles, sin agrandarse.
 
 ### Requirement: MED7 — Borrado de fotos sobrantes de importaciones previas

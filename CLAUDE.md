@@ -45,6 +45,7 @@ Qué pregunta responde cada documento:
 | Qué pasa si el bot dice un monto sin rastro y cómo correr las evals reales | `docs/operacion/dinero-sin-rastro-y-evals-reales.md` |
 | Cómo crear usuarios, cuánto dura una sesión y qué hacer si alguien queda bloqueado | `docs/operacion/usuarios-y-sesiones.md` |
 | Cómo cambiar el horario, el recargo, el factor volumétrico y el techo del LLM sin desplegar | `docs/operacion/configuracion-del-negocio.md` |
+| Cómo crear y editar productos y sus fotos desde el back office | `docs/operacion/catalogo.md` |
 | Cómo levantar el cliente del back office, qué hace cada pantalla y cómo agregar un área | `docs/operacion/cliente-back-office.md` |
 | Qué expone cada módulo (puertos, casos de uso) | TSDoc en el código exportado |
 | Historial de cambios publicados | `CHANGELOG.md` (generado desde Conventional Commits) |
