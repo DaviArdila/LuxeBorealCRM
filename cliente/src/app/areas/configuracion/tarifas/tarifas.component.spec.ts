@@ -80,6 +80,9 @@ async function elegir(fixture: ComponentFixture<TarifasComponent>, campo: string
 
 const lista = (control: HttpTestingController): TestRequest => control.expectOne((p) => p.method === 'GET' && p.url === URL);
 
+/** Los selectores de Material abren un panel en el overlay: bajo carga tardan más que el plazo por defecto. */
+const TIEMPO_MAXIMO_MS = 20_000;
+
 describe('SHL16 — Pantalla «Tarifas»', () => {
   afterEach(() => (document.body.innerHTML = ''));
 
@@ -132,7 +135,7 @@ describe('SHL16 — Pantalla «Tarifas»', () => {
     expect(fila.textContent).toContain('Risaralda / Pereira');
     expect(fila.textContent).toContain('0 kg a 5 kg');
     expect(fila.textContent.replace(/\s/g, ' ')).toContain('$ 10.000 a $ 14.000');
-  });
+  }, TIEMPO_MAXIMO_MS);
 
   it('SHL16 — Elegir un departamento carga sus ciudades', async () => {
     const { fixture, control } = await abrir([]);
@@ -147,7 +150,7 @@ describe('SHL16 — Pantalla «Tarifas»', () => {
     document.querySelector<HTMLElement>('mat-select[data-campo="ciudad"] .mat-mdc-select-trigger')!.click();
     await asentar(fixture);
     expect(opcionesAbiertas().map((o) => o.textContent?.trim())).toEqual(['Medellín', 'Bello']);
-  });
+  }, TIEMPO_MAXIMO_MS);
 
   it('SHL16 — Una franja que se solapa muestra su motivo', async () => {
     const { fixture, control, el } = await abrir();

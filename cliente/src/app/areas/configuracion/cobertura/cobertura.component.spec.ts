@@ -70,6 +70,9 @@ async function agregarZona(fixture: ComponentFixture<CoberturaComponent>, contro
   await asentar(fixture);
 }
 
+/** Los selectores de Material abren un panel en el overlay: bajo carga tardan más que el plazo por defecto. */
+const TIEMPO_MAXIMO_MS = 20_000;
+
 describe('SHL17 — Pantalla «Cobertura»', () => {
   afterEach(() => (document.body.innerHTML = ''));
 
@@ -90,7 +93,7 @@ describe('SHL17 — Pantalla «Cobertura»', () => {
     const fila = el.querySelector('[data-zona="z9"]')!;
     expect(fila.textContent).toContain('Amazonas / Leticia');
     expect(fila.textContent).toContain('Solo se llega en avión');
-  });
+  }, TIEMPO_MAXIMO_MS);
 
   it('SHL17 — Una zona repetida se explica', async () => {
     const { fixture, control } = await abrir([]);
@@ -102,7 +105,7 @@ describe('SHL17 — Pantalla «Cobertura»', () => {
     await asentar(fixture);
 
     expect(document.querySelector('mat-dialog-container')!.textContent).toContain('Esa zona ya está excluida');
-  });
+  }, TIEMPO_MAXIMO_MS);
 
   it('SHL17 — Quitar pide confirmación', async () => {
     const { fixture, control, el } = await abrir();

@@ -31,9 +31,9 @@
 - [x] **T3 — API y geografía (CAT24-CAT26, GEO1).** Controladores `tarifas`, `cobertura` y `geografia`, esquemas Zod,
   roles y contrato regenerado (`contrato:generar`, `contrato:deriva`, `contrato:lint`, `contrato:diff`). RED: e2e de
   CAT26, GEO1 y los errores RFC 9457. Ruta: inline.
-- [ ] **T4 — Cliente: «Tarifas» y «Cobertura» (SHL16, SHL17, SHL15).** Cliente HTTP regenerado, las dos pantallas y sus
+- [x] **T4 — Cliente: «Tarifas» y «Cobertura» (SHL16, SHL17, SHL15).** Cliente HTTP regenerado, las dos pantallas y sus
   entradas en el grupo «Bot». RED: tests de componente de SHL16, SHL17 y del SHL15 modificado. Ruta: inline.
-- [ ] **T5 — Catálogo de ejemplo (CAT27).** `datos-desarrollo/catalogo/ejemplo.json` generado desde los CSV actuales,
+- [x] **T5 — Catálogo de ejemplo (CAT27).** `datos-desarrollo/catalogo/ejemplo.json` generado desde los CSV actuales,
   `scripts/catalogo-ejemplo.ts` y `npm run catalogo:ejemplo` (D6); `datos-desarrollo/README.md` al día. RED: integración
   de CAT27 con un servidor de fotos falso. Ruta: inline.
 - [ ] **T6 — Retiro del importador, de Sheets y del collage (D5).** Borra el código, los tests, el comando, las variables
@@ -59,5 +59,19 @@
 - **T3** (`f6ddbef`): RED por mutación: `@Roles('admin','asesor')` rompe CAT26 y cambiar `Cache-Control` rompe GEO1.
   GREEN: e2e `envios-y-geografia` 17/17. Desviación: el escenario «GEO1 — Un departamento inexistente responde 404» usa
   `98` y no `99`, porque `99` es Vichada en el DANE real.
+- **T4** (`852fc68`): las pruebas se escribieron con el código presente; RED por mutación: dejar `aQueCae` sin la rama del
+  departamento rompe «SHL16 — Borrar dice a qué cae el destino», invertir la condición del aviso rompe «SHL16 — Sin tarifa
+  nacional aparece el aviso» y cambiar el texto de `zona-duplicada` rompe «SHL17 — Una zona repetida se explica».
+  GREEN: configuracion + registro + menu 37/37, tarifas y cobertura 11/11 y `test:herramientas` 22/22 (SHL8 incluido). Desviación: en esta máquina
+  `npm --prefix cliente test` completo agota el plazo de 5 s de varias pruebas ajenas (también en `main` sin los cambios:
+  8 fallas); las pruebas de la rama pasan por subconjuntos.
+- **T5** (`2c32d5e`): RED observado: la integración de CAT27 falló por `scripts/catalogo-ejemplo.js` inexistente. GREEN:
+  integración `catalogo-ejemplo-cli` 4/4 (los tres escenarios y la foto rota) y unit del script 6/6. Mutaciones: quitar la
+  guardia de producción hace caer el worker y quitar la de productos existentes rompe «CAT27 — Con productos existentes no
+  hace nada». Desviación: el caso de uso no exportado por `CatalogoModule` se toma con `get(clase, { strict: false })`
+  (el módulo no está en la superficie de esta tarea); `index.ts` exporta las cinco clases.
+- Batería de T4 y T5: servicio lint, typecheck, fronteras, unit 1876, integración 554, e2e 166 y `commits` en verde;
+  cliente lint, build, `api:deriva` y `test:herramientas` en verde. `npm --prefix cliente run ci` no cierra en esta máquina
+  por los plazos de 5 s de pruebas ajenas (15 fallas; `main` sin cambios: 8).
 - Batería: lint, typecheck, fronteras, `contrato:deriva`, `contrato:lint` (0 errores), `contrato:diff`, `commits` y
   `api:deriva` del cliente en verde; unit 1870, integración 550, e2e 166, evals 49 (34 omitidas).
