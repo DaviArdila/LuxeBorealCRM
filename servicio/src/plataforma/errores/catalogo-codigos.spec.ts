@@ -83,3 +83,19 @@ describe('plataforma/errores — códigos de productos y fotos (Fase 13a)', () =
     expect(entrada?.title.length).toBeGreaterThan(0);
   });
 });
+
+describe('plataforma/errores — códigos de tarifas, cobertura y geografía (Fase 13b)', () => {
+  it.each([
+    ['tarifa-invalida', 422],
+    ['tarifa-no-encontrada', 404],
+    ['zona-duplicada', 409],
+    ['zona-invalida', 422],
+    ['zona-no-encontrada', 404],
+    ['departamento-no-encontrado', 404],
+  ] as const)('%s responde %i', (codigo, status) => {
+    const entrada = (CATALOGO_CODIGOS as Readonly<Record<string, { status: number; title: string }>>)[codigo];
+
+    expect(entrada?.status).toBe(status);
+    expect(entrada?.title.length).toBeGreaterThan(0);
+  });
+});

@@ -43,6 +43,12 @@ export type { CerrarSesion$Params as CerrarSesion$Params } from './fn/auth/cerra
 export { cerrarSesion as cerrarSesion } from './fn/auth/cerrar-sesion';
 export type { ObtenerSesionActual$Params as ObtenerSesionActual$Params } from './fn/auth/obtener-sesion-actual';
 export { obtenerSesionActual as obtenerSesionActual } from './fn/auth/obtener-sesion-actual';
+export type { ListarCobertura$Params as ListarCobertura$Params } from './fn/cobertura/listar-cobertura';
+export { listarCobertura as listarCobertura } from './fn/cobertura/listar-cobertura';
+export type { AgregarZonaSinCobertura$Params as AgregarZonaSinCobertura$Params } from './fn/cobertura/agregar-zona-sin-cobertura';
+export { agregarZonaSinCobertura as agregarZonaSinCobertura } from './fn/cobertura/agregar-zona-sin-cobertura';
+export type { QuitarZonaSinCobertura$Params as QuitarZonaSinCobertura$Params } from './fn/cobertura/quitar-zona-sin-cobertura';
+export { quitarZonaSinCobertura as quitarZonaSinCobertura } from './fn/cobertura/quitar-zona-sin-cobertura';
 export type { ListarProductos$Params as ListarProductos$Params } from './fn/productos/listar-productos';
 export { listarProductos as listarProductos } from './fn/productos/listar-productos';
 export type { CrearProducto$Params as CrearProducto$Params } from './fn/productos/crear-producto';
@@ -59,6 +65,14 @@ export type { BorrarFoto$Params as BorrarFoto$Params } from './fn/fotos/borrar-f
 export { borrarFoto as borrarFoto } from './fn/fotos/borrar-foto';
 export type { EditarFoto$Params as EditarFoto$Params } from './fn/fotos/editar-foto';
 export { editarFoto as editarFoto } from './fn/fotos/editar-foto';
+export type { ListarTarifas$Params as ListarTarifas$Params } from './fn/tarifas/listar-tarifas';
+export { listarTarifas as listarTarifas } from './fn/tarifas/listar-tarifas';
+export type { CrearTarifa$Params as CrearTarifa$Params } from './fn/tarifas/crear-tarifa';
+export { crearTarifa as crearTarifa } from './fn/tarifas/crear-tarifa';
+export type { ReemplazarTarifa$Params as ReemplazarTarifa$Params } from './fn/tarifas/reemplazar-tarifa';
+export { reemplazarTarifa as reemplazarTarifa } from './fn/tarifas/reemplazar-tarifa';
+export type { BorrarTarifa$Params as BorrarTarifa$Params } from './fn/tarifas/borrar-tarifa';
+export { borrarTarifa as borrarTarifa } from './fn/tarifas/borrar-tarifa';
 export type { ObtenerConfiguracionEnvios$Params as ObtenerConfiguracionEnvios$Params } from './fn/configuracion/obtener-configuracion-envios';
 export { obtenerConfiguracionEnvios as obtenerConfiguracionEnvios } from './fn/configuracion/obtener-configuracion-envios';
 export type { GuardarConfiguracionEnvios$Params as GuardarConfiguracionEnvios$Params } from './fn/configuracion/guardar-configuracion-envios';
@@ -75,3 +89,7 @@ export type { CrearExcepcionHorario$Params as CrearExcepcionHorario$Params } fro
 export { crearExcepcionHorario as crearExcepcionHorario } from './fn/configuracion/crear-excepcion-horario';
 export type { BorrarExcepcionHorario$Params as BorrarExcepcionHorario$Params } from './fn/configuracion/borrar-excepcion-horario';
 export { borrarExcepcionHorario as borrarExcepcionHorario } from './fn/configuracion/borrar-excepcion-horario';
+export type { ListarDepartamentos$Params as ListarDepartamentos$Params } from './fn/geografia/listar-departamentos';
+export { listarDepartamentos as listarDepartamentos } from './fn/geografia/listar-departamentos';
+export type { ListarCiudadesDeDepartamento$Params as ListarCiudadesDeDepartamento$Params } from './fn/geografia/listar-ciudades-de-departamento';
+export { listarCiudadesDeDepartamento as listarCiudadesDeDepartamento } from './fn/geografia/listar-ciudades-de-departamento';

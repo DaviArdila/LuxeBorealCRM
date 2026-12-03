@@ -3,6 +3,8 @@ import { GeografiaModule } from '../geografia/index.js';
 import { MediosModule } from '../medios/index.js';
 import { PrismaModule } from '../../plataforma/prisma/index.js';
 import { RedisModule } from '../../plataforma/redis/index.js';
+import { AdministrarCobertura } from './aplicacion/administrar-cobertura.js';
+import { AdministrarTarifas } from './aplicacion/administrar-tarifas.js';
 import { BuscarProductos } from './aplicacion/buscar-productos.js';
 import { ConsultarProductosAdmin } from './aplicacion/consultar-productos-admin.js';
 import { CotizarEnvio } from './aplicacion/cotizar-envio.js';
@@ -18,10 +20,13 @@ import { ObtenerNombreProducto } from './aplicacion/obtener-nombre-producto.js';
 import { ProcesarFotos } from './aplicacion/procesar-fotos.js';
 import { ResolverGeografiaImportacion } from './aplicacion/resolver-geografia-importacion.js';
 import { SubirFoto } from './aplicacion/subir-foto.js';
+import { CoberturaController } from './interfaz/cobertura.controller.js';
 import { FotosController } from './interfaz/fotos.controller.js';
 import { ProductosController } from './interfaz/productos.controller.js';
+import { TarifasController } from './interfaz/tarifas.controller.js';
 import { CacheCatalogoRedis } from './infraestructura/cache-catalogo-redis.js';
 import { RepositorioCatalogoAdminPrisma } from './infraestructura/repositorio-catalogo-admin-prisma.js';
+import { RepositorioEnvioAdminPrisma } from './infraestructura/repositorio-envio-admin-prisma.js';
 import { RepositorioEnvioPrisma } from './infraestructura/repositorio-envio-prisma.js';
 import { RepositorioImportacionPrisma } from './infraestructura/repositorio-importacion-prisma.js';
 import { RepositorioParametroCatalogoPrisma } from './infraestructura/repositorio-parametro-prisma.js';
@@ -29,6 +34,7 @@ import { RepositorioProductoPrisma } from './infraestructura/repositorio-product
 import { InvalidarCacheCatalogo } from './aplicacion/invalidar-cache-catalogo.js';
 import { CACHE_CATALOGO } from './puertos/cache-catalogo.js';
 import { REPOSITORIO_CATALOGO_ADMIN } from './puertos/repositorio-catalogo-admin.js';
+import { REPOSITORIO_ENVIO_ADMIN } from './puertos/repositorio-envio-admin.js';
 import { REPOSITORIO_ENVIO } from './puertos/repositorio-envio.js';
 import { REPOSITORIO_IMPORTACION_CATALOGO } from './puertos/repositorio-importacion.js';
 import { REPOSITORIO_PARAMETRO_CATALOGO } from './puertos/repositorio-parametro.js';
@@ -56,10 +62,11 @@ import { REPOSITORIO_PRODUCTO } from './puertos/repositorio-producto.js';
  */
 @Module({
   imports: [PrismaModule, RedisModule, GeografiaModule, MediosModule],
-  controllers: [ProductosController, FotosController],
+  controllers: [ProductosController, FotosController, TarifasController, CoberturaController],
   providers: [
     { provide: REPOSITORIO_PRODUCTO, useClass: RepositorioProductoPrisma },
     { provide: REPOSITORIO_ENVIO, useClass: RepositorioEnvioPrisma },
+    { provide: REPOSITORIO_ENVIO_ADMIN, useClass: RepositorioEnvioAdminPrisma },
     { provide: REPOSITORIO_PARAMETRO_CATALOGO, useClass: RepositorioParametroCatalogoPrisma },
     { provide: REPOSITORIO_IMPORTACION_CATALOGO, useClass: RepositorioImportacionPrisma },
     { provide: REPOSITORIO_CATALOGO_ADMIN, useClass: RepositorioCatalogoAdminPrisma },
@@ -80,6 +87,8 @@ import { REPOSITORIO_PRODUCTO } from './puertos/repositorio-producto.js';
     SubirFoto,
     GestionarFotos,
     ConsultarProductosAdmin,
+    AdministrarTarifas,
+    AdministrarCobertura,
   ],
   exports: [
     ObtenerFichaProducto,
