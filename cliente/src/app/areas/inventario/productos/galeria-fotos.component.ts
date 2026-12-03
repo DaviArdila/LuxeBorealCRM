@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, effect, inject, input, output, signal, untracked } from '@angular/core';
 import { MatButton, MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
+import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
 import { MatProgressBar } from '@angular/material/progress-bar';
 import { MatTooltip } from '@angular/material/tooltip';
 import { ConfirmacionComponent } from '../../../compartido/confirmacion.component';
@@ -31,7 +32,7 @@ const MOTIVOS_DE_SUBIDA: Readonly<Record<string, string>> = {
 @Component({
   selector: 'app-galeria-fotos',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ConfirmacionComponent, MatButton, MatIcon, MatIconButton, MatProgressBar, MatTooltip],
+  imports: [ConfirmacionComponent, MatButton, MatIcon, MatIconButton, MatMenu, MatMenuItem, MatMenuTrigger, MatProgressBar, MatTooltip],
   template: `
     <section class="galeria" aria-labelledby="titulo-fotos">
       <h3 id="titulo-fotos" class="titulo">Fotos ({{ fotos().length }})</h3>
@@ -47,13 +48,17 @@ const MOTIVOS_DE_SUBIDA: Readonly<Record<string, string>> = {
               <span class="insignia">Portada</span>
             }
             <div class="controles">
-              <select class="angulo" data-campo="angulo" aria-label="Ángulo de la foto" [value]="foto.angulo ?? ''"
-                      [disabled]="ocupada()" (change)="elegirAngulo(foto, $any($event.target).value)">
-                <option value="">Sin ángulo</option>
+              <button mat-stroked-button type="button" class="angulo" data-accion="angulo" [matMenuTriggerFor]="menuAngulo"
+                      [disabled]="ocupada()" aria-label="Ángulo de la foto">
+                {{ etiquetaDe(foto.angulo) }}<mat-icon fontIcon="arrow_drop_down" aria-hidden="true" />
+              </button>
+              <mat-menu #menuAngulo="matMenu">
+                <button mat-menu-item type="button" data-angulo="" (click)="elegirAngulo(foto, '')">Sin ángulo</button>
                 @for (angulo of angulos; track angulo.valor) {
-                  <option [value]="angulo.valor" [selected]="foto.angulo === angulo.valor">{{ angulo.etiqueta }}</option>
+                  <button mat-menu-item type="button" [attr.data-angulo]="angulo.valor"
+                          (click)="elegirAngulo(foto, angulo.valor)">{{ angulo.etiqueta }}</button>
                 }
-              </select>
+              </mat-menu>
               <div class="botones">
                 <button mat-icon-button type="button" data-accion="mover-antes" aria-label="Mover antes" matTooltip="Mover antes"
                         [disabled]="i === 0 || ocupada()" (click)="mover(i, -1)">
@@ -85,9 +90,7 @@ const MOTIVOS_DE_SUBIDA: Readonly<Record<string, string>> = {
            (dragleave)="arrastrando.set(false)" (drop)="alSoltar($event)">
         <mat-icon fontIcon="upload" aria-hidden="true" />
         <p class="zona-texto">Arrastra las fotos aquí o</p>
-        <button mat-stroked-button type="button" data-accion="elegir" (click)="selector.click()">Elegir fotos</button>
-        <input #selector type="file" multiple hidden data-campo="archivos" [accept]="aceptadas"
-               (change)="alElegir($any($event.target))" />
+        <button mat-stroked-button type="button" data-accion="elegir" (click)="elegirArchivos()">Elegir fotos</button>
         <p class="zona-ayuda">JPEG, PNG o WebP de hasta 10 MB; máximo 6 fotos por producto.</p>
       </div>
 
@@ -235,7 +238,6 @@ export class GaleriaFotosComponent {
   /** Avisa que algo cambió en el servidor, para que la lista refresque su portada y su conteo. */
   readonly cambio = output<void>();
 
-  protected readonly aceptadas = ACEPTADAS;
   protected readonly angulos = ANGULOS;
   protected readonly fotos = signal<readonly FotoDeProducto[]>([]);
   protected readonly subidas = signal<readonly Subida[]>([]);
@@ -265,10 +267,18 @@ export class GaleriaFotosComponent {
     if (archivos) void this.subir([...archivos]);
   }
 
-  protected alElegir(entrada: HTMLInputElement): void {
-    const archivos = [...(entrada.files ?? [])];
-    entrada.value = '';
-    void this.subir(archivos);
+  /** Abre el selector de archivos del sistema; la entrada no vive en la plantilla: solo sirve para elegir. */
+  protected elegirArchivos(): void {
+    const entrada = document.createElement('input');
+    entrada.type = 'file';
+    entrada.multiple = true;
+    entrada.accept = ACEPTADAS;
+    entrada.addEventListener('change', () => void this.subir([...(entrada.files ?? [])]));
+    entrada.click();
+  }
+
+  protected etiquetaDe(angulo: string | null): string {
+    return ANGULOS.find((actual) => actual.valor === angulo)?.etiqueta ?? 'Sin ángulo';
   }
 
   private async subir(archivos: readonly File[]): Promise<void> {

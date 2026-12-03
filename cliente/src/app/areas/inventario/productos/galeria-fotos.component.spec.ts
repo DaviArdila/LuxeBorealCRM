@@ -133,16 +133,16 @@ describe('SHL14 — Fotos del producto', () => {
   it('SHL14 — Elegir el ángulo de una foto', async () => {
     const { fixture, control, el } = await abrir(TRES);
 
-    const selector = el.querySelector<HTMLSelectElement>('[data-foto="f3"] [data-campo="angulo"]')!;
-    selector.value = 'detalle';
-    selector.dispatchEvent(new Event('change'));
+    el.querySelector<HTMLButtonElement>('[data-foto="f3"] [data-accion="angulo"]')!.click();
+    await asentar(fixture);
+    document.querySelector<HTMLButtonElement>('button[data-angulo="detalle"]')!.click();
     await asentar(fixture);
 
     const cambio = control.expectOne((p) => p.method === 'PATCH' && p.url === `${URL}/fotos/f3`);
     expect(cambio.request.body).toEqual({ angulo: 'detalle' });
     cambio.flush({ fotos: [foto('f1', 1), foto('f2', 2), foto('f3', 3, { angulo: 'detalle' })] });
     await asentar(fixture);
-    expect(el.querySelector<HTMLSelectElement>('[data-foto="f3"] [data-campo="angulo"]')!.value).toBe('detalle');
+    expect(el.querySelector('[data-foto="f3"] [data-accion="angulo"]')!.textContent).toContain('Detalle');
   });
 
   it('SHL14 — Borrar pide confirmación', async () => {
