@@ -1,5 +1,5 @@
 import type { FotoAdmin } from '../dominio/foto-admin.js';
-import type { ProductoAdmin } from '../dominio/producto-admin.js';
+import type { ConsultaProductosAdmin, ProductoAdmin, ProductoListado } from '../dominio/producto-admin.js';
 import type { ProductoNormalizado } from '../dominio/validar-producto.js';
 
 /** Token de inyección del puerto {@link RepositorioCatalogoAdmin} (design.md D1). */
@@ -18,6 +18,8 @@ export interface RepositorioCatalogoAdmin {
   /** Crea el producto inactivo y sin fotos; el SKU ya viene en mayúsculas. Un SKU existente, activo o no, es `sku-duplicado`. */
   crearProducto(datos: ProductoNormalizado, ahora: Date): Promise<ProductoAdmin | 'sku-duplicado'>;
   obtenerProducto(id: string): Promise<ProductoAdmin | null>;
+  /** Productos activos e inactivos por nombre y id, con búsqueda por nombre o SKU sin mayúsculas ni tildes (CAT22). */
+  listarProductos(consulta: ConsultaProductosAdmin): Promise<{ readonly productos: readonly ProductoListado[]; readonly total: number }>;
   /**
    * Escribe los campos solo si `actualizado` en la base sigue siendo `actualizadoLeido` (bloqueo optimista, D3). Activar un
    * producto inactivo sin fotos en la base es `sin-fotos` y no escribe nada (CAT17); desactivar siempre se permite.

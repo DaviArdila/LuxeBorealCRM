@@ -153,6 +153,51 @@ export const CATALOGO_CODIGOS = Object.freeze({
     status: 400,
     title: 'El cursor del listado no es válido',
   },
+  /** CAT22, CAT17, CAT19, CAT20: el producto (o la foto de ese producto) pedido no existe. */
+  'producto-no-encontrado': {
+    status: 404,
+    title: 'El producto o la foto no existe',
+  },
+  /** CAT16: ya existe un producto con ese SKU, activo o no. */
+  'sku-duplicado': {
+    status: 409,
+    title: 'Ya existe un producto con ese SKU',
+  },
+  /** CAT15, CAT16, CAT17: el producto incumple las reglas para guardarse; el motivo de cada campo va en `errores`. */
+  'producto-invalido': {
+    status: 422,
+    title: 'El producto no cumple las reglas para guardarse',
+  },
+  /** CAT17: otro admin modificó el producto después de que este lo leyó. */
+  'producto-modificado': {
+    status: 409,
+    title: 'El producto cambió desde que lo leíste',
+  },
+  /** CAT17, CAT20: un producto activo necesita al menos una foto. */
+  'producto-sin-fotos': {
+    status: 409,
+    title: 'Un producto activo necesita al menos una foto',
+  },
+  /** CAT19: el producto ya tiene el máximo de fotos. */
+  'limite-fotos': {
+    status: 409,
+    title: 'El producto ya tiene el máximo de fotos',
+  },
+  /** CAT19: el archivo subido supera los 10 MB. */
+  'archivo-muy-grande': {
+    status: 413,
+    title: 'El archivo supera el tamaño máximo permitido',
+  },
+  /** CAT19, CAT20: el archivo no es una imagen admitida o el ángulo no es uno de los del catálogo. */
+  'foto-invalida': {
+    status: 422,
+    title: 'La foto no cumple las reglas para guardarse',
+  },
+  /** CAT20: el orden pedido no coincide con las fotos del producto. */
+  'orden-fotos-invalido': {
+    status: 422,
+    title: 'El orden no incluye exactamente las fotos del producto',
+  },
 } as const);
 
 /** Un código fuera de {@link CATALOGO_CODIGOS} no compila (D5). */
