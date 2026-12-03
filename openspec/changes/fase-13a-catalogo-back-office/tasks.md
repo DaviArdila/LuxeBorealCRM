@@ -32,7 +32,7 @@ Cada rama sale de la anterior; el PR de cada una apunta a la anterior (`stacked-
 - [x] **T2 — Edición, activación y caché (CAT17, CAT18).** `EditarProducto` con bloqueo optimista por `actualizado` (D3),
   SKU inmutable, `producto-sin-fotos` al activar, invalidación de la caché tras confirmar con `warn` si Redis falla (D6).
   RED: escenarios de CAT17 y CAT18 en integración (Postgres y Redis reales). Ruta: inline.
-- [ ] **T3 — Fotos (CAT19, CAT20, MED6).** `redimensionarFoto` pasa a `medios` y el importador la importa de allí;
+- [x] **T3 — Fotos (CAT19, CAT20, MED6).** `redimensionarFoto` pasa a `medios` y el importador la importa de allí;
   `SubirFoto` y `GestionarFotos` con D5. RED: integración contra MinIO (subir, portada, límite, ángulo, borrar y objeto
   borrado). Ruta: inline.
 - [ ] **T4 — API de productos y fotos (CAT21, CAT22).** Controladores `productos` y `fotos`, esquemas Zod,
@@ -66,3 +66,9 @@ Cada rama sale de la anterior; el PR de cada una apunta a la anterior (`stacked-
   Redis reales (CAT17, CAT18, `actualizado` en crear/editar/activar/desactivar, concurrencia); mutaciones sin `actualizado`
   en el `where`, sin chequeo de fotos y sin invalidación hacen fallar 5 tests. Batería: lint, typecheck, fronteras,
   `npm test` (1841) y `test:integracion` (513) en verde.
+- **T3** (`f4f864e`). RED: `fotos-productos.spec.ts` (21 tests contra Postgres, Redis y MinIO reales) se escribió con el código
+  ya presente y se comprobó con mutaciones (portada siempre `true`, sin pasar la portada al borrar, límite `>` en vez de `>=`,
+  sin borrar el objeto huérfano ni el de una foto borrada: fallan 6 de 21). GREEN: 21/21 (CAT19, CAT20 y CAT18 para fotos, incluida
+  la subida simultánea con 5 fotos). `redimensionarFoto` pasó a `medios` sin cambiar los tests MED6 del importador. Batería: lint,
+  typecheck, fronteras, `npm test` (1843) y `test:integracion` (534) en verde. Desviaciones: no había generador de UUID v7 en el
+  código, así que `generar-uuid-v7.ts` lo arma con la hora del `Clock`; el tope de 10 MB y el multipart son de T4.

@@ -1,15 +1,10 @@
 import { createHash } from 'node:crypto';
 import { Inject, Injectable } from '@nestjs/common';
-import sharp from 'sharp';
-import { ALMACENAMIENTO, construirCollage, type Almacenamiento } from '../../medios/index.js';
+import { ALMACENAMIENTO, construirCollage, redimensionarFoto, type Almacenamiento } from '../../medios/index.js';
 import { CONFIGURACION, type Configuracion } from '../../../plataforma/config/index.js';
 import type { FotoValidada, ProductoValidado } from '../dominio/validar-catalogo.js';
 import { descargarFoto } from '../infraestructura/descarga-drive.js';
 import type { EstadoFotoActual, EstadoProductoActual, NuevaFotoImportada } from '../puertos/repositorio-importacion.js';
-
-/** Lado más largo permitido tras redimensionar (MED6); nunca agranda una foto más pequeña. */
-const LADO_MAX_FOTO_PX = 1600;
-const CALIDAD_JPEG_FOTO = 80;
 
 /**
  * Fotos ya procesadas de un producto (D7, D8): `ImportarCatalogo` (T9) combina esto con el resto de
@@ -173,13 +168,6 @@ export class ProcesarFotos {
     const respuesta = await fetch(url);
     return Buffer.from(await respuesta.arrayBuffer());
   }
-}
-
-async function redimensionarFoto(buffer: Buffer): Promise<Buffer> {
-  return sharp(buffer)
-    .resize(LADO_MAX_FOTO_PX, LADO_MAX_FOTO_PX, { fit: 'inside', withoutEnlargement: true })
-    .jpeg({ quality: CALIDAD_JPEG_FOTO })
-    .toBuffer();
 }
 
 /** SHA-256 determinístico de los `origenUrl` en orden (D8), sin dependencia nueva (`node:crypto`). */

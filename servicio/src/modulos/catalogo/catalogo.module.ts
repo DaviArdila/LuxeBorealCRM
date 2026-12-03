@@ -7,6 +7,7 @@ import { BuscarProductos } from './aplicacion/buscar-productos.js';
 import { CotizarEnvio } from './aplicacion/cotizar-envio.js';
 import { CrearProducto } from './aplicacion/crear-producto.js';
 import { EditarProducto } from './aplicacion/editar-producto.js';
+import { GestionarFotos } from './aplicacion/gestionar-fotos.js';
 import { ImportarCatalogo } from './aplicacion/importar-catalogo.js';
 import { ListarProductosActivos } from './aplicacion/listar-productos-activos.js';
 import { ObtenerCatalogoCompacto } from './aplicacion/obtener-catalogo-compacto.js';
@@ -15,6 +16,7 @@ import { ObtenerFichaProducto } from './aplicacion/obtener-ficha-producto.js';
 import { ObtenerNombreProducto } from './aplicacion/obtener-nombre-producto.js';
 import { ProcesarFotos } from './aplicacion/procesar-fotos.js';
 import { ResolverGeografiaImportacion } from './aplicacion/resolver-geografia-importacion.js';
+import { SubirFoto } from './aplicacion/subir-foto.js';
 import { CacheCatalogoRedis } from './infraestructura/cache-catalogo-redis.js';
 import { RepositorioCatalogoAdminPrisma } from './infraestructura/repositorio-catalogo-admin-prisma.js';
 import { RepositorioEnvioPrisma } from './infraestructura/repositorio-envio-prisma.js';
@@ -71,6 +73,8 @@ import { REPOSITORIO_PRODUCTO } from './puertos/repositorio-producto.js';
     InvalidarCacheCatalogo,
     CrearProducto,
     EditarProducto,
+    SubirFoto,
+    GestionarFotos,
   ],
   exports: [
     ObtenerFichaProducto,
