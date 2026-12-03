@@ -6819,6 +6819,3455 @@
         ]
       }
     },
+    "/api/v1/catalogo/productos": {
+      "get": {
+        "operationId": "listarProductos",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "buscar",
+            "required": false,
+            "schema": {
+              "maxLength": 200,
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "activo",
+            "required": false,
+            "schema": {
+              "enum": [
+                "true",
+                "false"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "pagina",
+            "required": false,
+            "schema": {
+              "default": 1,
+              "maximum": 9007199254740991,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "tamano",
+            "required": false,
+            "schema": {
+              "default": 25,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "productos": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "activo": {
+                            "type": "boolean"
+                          },
+                          "actualizado": {
+                            "type": "string"
+                          },
+                          "id": {
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                            "type": "string"
+                          },
+                          "nombre": {
+                            "type": "string"
+                          },
+                          "precioCop": {
+                            "maximum": 9007199254740991,
+                            "minimum": -9007199254740991,
+                            "type": "integer"
+                          },
+                          "sku": {
+                            "type": "string"
+                          },
+                          "totalFotos": {
+                            "maximum": 9007199254740991,
+                            "minimum": -9007199254740991,
+                            "type": "integer"
+                          },
+                          "urlPortada": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "sku",
+                          "nombre",
+                          "precioCop",
+                          "activo",
+                          "totalFotos",
+                          "urlPortada",
+                          "actualizado"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "total": {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "productos",
+                    "total"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Una página de productos por nombre, con su portada y el total que cumple el filtro."
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Los parámetros no cumplen el esquema (validacion-fallida)."
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Sin sesión válida (peticion-no-autenticada)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Sin el rol admin (rol-insuficiente)."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Lista los productos con búsqueda por nombre o SKU, filtro de estado y paginación",
+        "tags": [
+          "Productos"
+        ]
+      },
+      "post": {
+        "operationId": "crearProducto",
+        "parameters": [
+          {
+            "description": "Anti-CSRF: siempre `1`.",
+            "in": "header",
+            "name": "X-Luxe-Csrf",
+            "required": true,
+            "schema": {
+              "enum": [
+                "1"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "altoMm": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "anchoMm": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "descripcionCorta": {
+                    "maxLength": 1000,
+                    "type": "string"
+                  },
+                  "descripcionLarga": {
+                    "maxLength": 20000,
+                    "type": "string"
+                  },
+                  "largoMm": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "nombre": {
+                    "maxLength": 1000,
+                    "type": "string"
+                  },
+                  "pesoGramos": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "precioCop": {
+                    "type": "number"
+                  },
+                  "sku": {
+                    "maxLength": 200,
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "activo": {
+                      "type": "boolean"
+                    },
+                    "actualizado": {
+                      "type": "string"
+                    },
+                    "altoMm": {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "anchoMm": {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "creado": {
+                      "type": "string"
+                    },
+                    "descripcionCorta": {
+                      "type": "string"
+                    },
+                    "descripcionLarga": {
+                      "type": "string"
+                    },
+                    "id": {
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                      "type": "string"
+                    },
+                    "largoMm": {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "nombre": {
+                      "type": "string"
+                    },
+                    "pesoGramos": {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "precioCop": {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    "sku": {
+                      "type": "string"
+                    },
+                    "totalFotos": {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "sku",
+                    "nombre",
+                    "descripcionCorta",
+                    "descripcionLarga",
+                    "precioCop",
+                    "activo",
+                    "pesoGramos",
+                    "largoMm",
+                    "anchoMm",
+                    "altoMm",
+                    "totalFotos",
+                    "creado",
+                    "actualizado"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "El producto creado: inactivo, sin fotos y con su versión `actualizado`."
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "El cuerpo no cumple el esquema (validacion-fallida)."
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Sin sesión válida (peticion-no-autenticada)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Sin el rol admin (rol-insuficiente) o sin el encabezado anti-CSRF (encabezado-csrf-ausente)."
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Ya existe un producto con ese SKU (sku-duplicado)."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "El producto incumple las reglas de CAT15; cada campo viene en `errores` (producto-invalido)."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Crea un producto inactivo y sin fotos",
+        "tags": [
+          "Productos"
+        ]
+      }
+    },
+    "/api/v1/catalogo/productos/{id}": {
+      "get": {
+        "operationId": "obtenerProducto",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "activo": {
+                      "type": "boolean"
+                    },
+                    "actualizado": {
+                      "type": "string"
+                    },
+                    "altoMm": {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "anchoMm": {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "creado": {
+                      "type": "string"
+                    },
+                    "descripcionCorta": {
+                      "type": "string"
+                    },
+                    "descripcionLarga": {
+                      "type": "string"
+                    },
+                    "fotos": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "angulo": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "esPortada": {
+                            "type": "boolean"
+                          },
+                          "id": {
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                            "type": "string"
+                          },
+                          "orden": {
+                            "maximum": 9007199254740991,
+                            "minimum": -9007199254740991,
+                            "type": "integer"
+                          },
+                          "url": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "orden",
+                          "esPortada",
+                          "angulo",
+                          "url"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "id": {
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                      "type": "string"
+                    },
+                    "largoMm": {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "nombre": {
+                      "type": "string"
+                    },
+                    "pesoGramos": {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "precioCop": {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    "sku": {
+                      "type": "string"
+                    },
+                    "totalFotos": {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "sku",
+                    "nombre",
+                    "descripcionCorta",
+                    "descripcionLarga",
+                    "precioCop",
+                    "activo",
+                    "pesoGramos",
+                    "largoMm",
+                    "anchoMm",
+                    "altoMm",
+                    "totalFotos",
+                    "creado",
+                    "actualizado",
+                    "fotos"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "El producto con todos sus campos y sus fotos, cada una con su URL."
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "El identificador no cumple el esquema (validacion-fallida)."
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Sin sesión válida (peticion-no-autenticada)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Sin el rol admin (rol-insuficiente)."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "El producto no existe (producto-no-encontrado)."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Lee un producto con sus fotos en orden",
+        "tags": [
+          "Productos"
+        ]
+      },
+      "patch": {
+        "operationId": "editarProducto",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Anti-CSRF: siempre `1`.",
+            "in": "header",
+            "name": "X-Luxe-Csrf",
+            "required": true,
+            "schema": {
+              "enum": [
+                "1"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "activo": {
+                    "type": "boolean"
+                  },
+                  "actualizado": {
+                    "format": "date-time",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                    "type": "string"
+                  },
+                  "altoMm": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "anchoMm": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "descripcionCorta": {
+                    "maxLength": 1000,
+                    "type": "string"
+                  },
+                  "descripcionLarga": {
+                    "maxLength": 20000,
+                    "type": "string"
+                  },
+                  "largoMm": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "nombre": {
+                    "maxLength": 1000,
+                    "type": "string"
+                  },
+                  "pesoGramos": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "precioCop": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "actualizado"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "activo": {
+                      "type": "boolean"
+                    },
+                    "actualizado": {
+                      "type": "string"
+                    },
+                    "altoMm": {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "anchoMm": {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "creado": {
+                      "type": "string"
+                    },
+                    "descripcionCorta": {
+                      "type": "string"
+                    },
+                    "descripcionLarga": {
+                      "type": "string"
+                    },
+                    "id": {
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                      "type": "string"
+                    },
+                    "largoMm": {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "nombre": {
+                      "type": "string"
+                    },
+                    "pesoGramos": {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "precioCop": {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    "sku": {
+                      "type": "string"
+                    },
+                    "totalFotos": {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "sku",
+                    "nombre",
+                    "descripcionCorta",
+                    "descripcionLarga",
+                    "precioCop",
+                    "activo",
+                    "pesoGramos",
+                    "largoMm",
+                    "anchoMm",
+                    "altoMm",
+                    "totalFotos",
+                    "creado",
+                    "actualizado"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "El producto guardado, con su nueva versión `actualizado`."
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "El identificador o el cuerpo no cumplen el esquema; el SKU no se edita (validacion-fallida)."
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Sin sesión válida (peticion-no-autenticada)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Sin el rol admin (rol-insuficiente) o sin el encabezado anti-CSRF (encabezado-csrf-ausente)."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "El producto no existe (producto-no-encontrado)."
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Otro admin lo cambió antes (producto-modificado) o se activa sin fotos (producto-sin-fotos)."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "El resultado incumple las reglas de CAT15 (producto-invalido)."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Edita, activa o desactiva un producto con bloqueo optimista",
+        "tags": [
+          "Productos"
+        ]
+      }
+    },
+    "/api/v1/catalogo/productos/{id}/fotos": {
+      "post": {
+        "operationId": "subirFoto",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Anti-CSRF: siempre `1`.",
+            "in": "header",
+            "name": "X-Luxe-Csrf",
+            "required": true,
+            "schema": {
+              "enum": [
+                "1"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "properties": {
+                  "angulo": {
+                    "description": "Ángulo que muestra la foto; opcional.",
+                    "enum": [
+                      "frente",
+                      "lateral_izquierdo",
+                      "lateral_derecho",
+                      "detalle",
+                      "uso"
+                    ],
+                    "type": "string"
+                  },
+                  "archivo": {
+                    "description": "Imagen JPEG, PNG o WebP de hasta 10 MB.",
+                    "format": "binary",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "archivo"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "angulo": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "esPortada": {
+                      "type": "boolean"
+                    },
+                    "id": {
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                      "type": "string"
+                    },
+                    "orden": {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    "url": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "orden",
+                    "esPortada",
+                    "angulo",
+                    "url"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "La foto guardada, ya redimensionada."
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "El identificador o el cuerpo no cumplen el esquema (validacion-fallida)."
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Sin sesión válida (peticion-no-autenticada)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Sin el rol admin (rol-insuficiente) o sin el encabezado anti-CSRF (encabezado-csrf-ausente)."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "El producto no existe (producto-no-encontrado)."
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "El producto ya tiene 6 fotos (limite-fotos)."
+          },
+          "413": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "El archivo pesa más de 10 MB (archivo-muy-grande)."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "El archivo no es una imagen admitida o el ángulo no existe (foto-invalida)."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Sube una foto al final del producto; la primera queda como portada",
+        "tags": [
+          "Fotos"
+        ]
+      }
+    },
+    "/api/v1/catalogo/productos/{id}/fotos/orden": {
+      "put": {
+        "operationId": "ordenarFotos",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Anti-CSRF: siempre `1`.",
+            "in": "header",
+            "name": "X-Luxe-Csrf",
+            "required": true,
+            "schema": {
+              "enum": [
+                "1"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "ids": {
+                    "items": {
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                      "type": "string"
+                    },
+                    "maxItems": 50,
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "ids"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "fotos": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "angulo": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "esPortada": {
+                            "type": "boolean"
+                          },
+                          "id": {
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                            "type": "string"
+                          },
+                          "orden": {
+                            "maximum": 9007199254740991,
+                            "minimum": -9007199254740991,
+                            "type": "integer"
+                          },
+                          "url": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "orden",
+                          "esPortada",
+                          "angulo",
+                          "url"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "fotos"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Las fotos en el orden nuevo."
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "El cuerpo no cumple el esquema (validacion-fallida)."
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Sin sesión válida (peticion-no-autenticada)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Sin el rol admin (rol-insuficiente) o sin el encabezado anti-CSRF (encabezado-csrf-ausente)."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "El producto no existe (producto-no-encontrado)."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "La lista no coincide con las fotos del producto (orden-fotos-invalido)."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Guarda el orden de las fotos con la lista completa de sus identificadores",
+        "tags": [
+          "Fotos"
+        ]
+      }
+    },
+    "/api/v1/catalogo/productos/{id}/fotos/{fotoId}": {
+      "delete": {
+        "operationId": "borrarFoto",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "fotoId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Anti-CSRF: siempre `1`.",
+            "in": "header",
+            "name": "X-Luxe-Csrf",
+            "required": true,
+            "schema": {
+              "enum": [
+                "1"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "La foto se borró."
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Los identificadores no cumplen el esquema (validacion-fallida)."
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Sin sesión válida (peticion-no-autenticada)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Sin el rol admin (rol-insuficiente) o sin el encabezado anti-CSRF (encabezado-csrf-ausente)."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "El producto o la foto no existe (producto-no-encontrado)."
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Es la última foto de un producto activo (producto-sin-fotos)."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Borra una foto; si era la portada, la siguiente pasa a serlo",
+        "tags": [
+          "Fotos"
+        ]
+      },
+      "patch": {
+        "operationId": "editarFoto",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "fotoId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Anti-CSRF: siempre `1`.",
+            "in": "header",
+            "name": "X-Luxe-Csrf",
+            "required": true,
+            "schema": {
+              "enum": [
+                "1"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "angulo": {
+                    "maxLength": 100,
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "esPortada": {
+                    "enum": [
+                      true
+                    ],
+                    "type": "boolean"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "fotos": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "angulo": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "esPortada": {
+                            "type": "boolean"
+                          },
+                          "id": {
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                            "type": "string"
+                          },
+                          "orden": {
+                            "maximum": 9007199254740991,
+                            "minimum": -9007199254740991,
+                            "type": "integer"
+                          },
+                          "url": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "orden",
+                          "esPortada",
+                          "angulo",
+                          "url"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "fotos"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Las fotos del producto con el cambio aplicado."
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "El identificador o el cuerpo no cumplen el esquema (validacion-fallida)."
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Sin sesión válida (peticion-no-autenticada)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Sin el rol admin (rol-insuficiente) o sin el encabezado anti-CSRF (encabezado-csrf-ausente)."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "El producto o la foto no existe (producto-no-encontrado)."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "codigo": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "errores": {
+                      "items": {
+                        "properties": {
+                          "campo": {
+                            "type": "string"
+                          },
+                          "problema": {
+                            "enum": [
+                              "falta",
+                              "formato",
+                              "valor"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "campo",
+                          "problema"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "codigo"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "El ángulo no es uno de los admitidos (foto-invalida)."
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Cambia el ángulo de una foto o la marca como portada",
+        "tags": [
+          "Fotos"
+        ]
+      }
+    },
     "/api/v1/configuracion/envios": {
       "get": {
         "operationId": "obtenerConfiguracionEnvios",

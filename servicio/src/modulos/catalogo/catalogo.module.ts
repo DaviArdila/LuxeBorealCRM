@@ -4,6 +4,7 @@ import { MediosModule } from '../medios/index.js';
 import { PrismaModule } from '../../plataforma/prisma/index.js';
 import { RedisModule } from '../../plataforma/redis/index.js';
 import { BuscarProductos } from './aplicacion/buscar-productos.js';
+import { ConsultarProductosAdmin } from './aplicacion/consultar-productos-admin.js';
 import { CotizarEnvio } from './aplicacion/cotizar-envio.js';
 import { CrearProducto } from './aplicacion/crear-producto.js';
 import { EditarProducto } from './aplicacion/editar-producto.js';
@@ -17,6 +18,8 @@ import { ObtenerNombreProducto } from './aplicacion/obtener-nombre-producto.js';
 import { ProcesarFotos } from './aplicacion/procesar-fotos.js';
 import { ResolverGeografiaImportacion } from './aplicacion/resolver-geografia-importacion.js';
 import { SubirFoto } from './aplicacion/subir-foto.js';
+import { FotosController } from './interfaz/fotos.controller.js';
+import { ProductosController } from './interfaz/productos.controller.js';
 import { CacheCatalogoRedis } from './infraestructura/cache-catalogo-redis.js';
 import { RepositorioCatalogoAdminPrisma } from './infraestructura/repositorio-catalogo-admin-prisma.js';
 import { RepositorioEnvioPrisma } from './infraestructura/repositorio-envio-prisma.js';
@@ -53,6 +56,7 @@ import { REPOSITORIO_PRODUCTO } from './puertos/repositorio-producto.js';
  */
 @Module({
   imports: [PrismaModule, RedisModule, GeografiaModule, MediosModule],
+  controllers: [ProductosController, FotosController],
   providers: [
     { provide: REPOSITORIO_PRODUCTO, useClass: RepositorioProductoPrisma },
     { provide: REPOSITORIO_ENVIO, useClass: RepositorioEnvioPrisma },
@@ -75,6 +79,7 @@ import { REPOSITORIO_PRODUCTO } from './puertos/repositorio-producto.js';
     EditarProducto,
     SubirFoto,
     GestionarFotos,
+    ConsultarProductosAdmin,
   ],
   exports: [
     ObtenerFichaProducto,

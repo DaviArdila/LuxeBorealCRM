@@ -1,7 +1,8 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../../../plataforma/prisma/index.js';
 import { MAX_FOTOS_PRODUCTO, type FotoAdmin } from '../dominio/foto-admin.js';
-import type { ProductoAdmin } from '../dominio/producto-admin.js';
+import { normalizarTexto } from '../../../compartido/texto/index.js';
+import type { ConsultaProductosAdmin, ProductoAdmin, ProductoListado } from '../dominio/producto-admin.js';
 import type { ProductoNormalizado } from '../dominio/validar-producto.js';
 import type { DatosProductoEditable, RepositorioCatalogoAdmin } from '../puertos/repositorio-catalogo-admin.js';
 
@@ -77,6 +78,51 @@ export class RepositorioCatalogoAdminPrisma implements RepositorioCatalogoAdmin 
     if (!PATRON_UUID.test(id)) return null;
     const fila = await this.prisma.producto.findUnique({ where: { id }, include: CON_TOTAL_FOTOS });
     return fila === null ? null : aProductoAdmin(fila);
+  }
+
+  async listarProductos(consulta: ConsultaProductosAdmin): Promise<{ readonly productos: readonly ProductoListado[]; readonly total: number }> {
+    const buscado = normalizarTexto(consulta.buscar ?? '');
+    // Sin la extensión `unaccent`: las tildes se quitan con `translate`, igual que la migración del estilo (D4 de la 11b).
+    const ids =
+      buscado === ''
+        ? undefined
+        : (
+            await this.prisma.$queryRaw<readonly { readonly id: string }[]>`
+              SELECT id FROM producto
+              WHERE strpos(lower(translate(nombre, 'áéíóúüñÁÉÍÓÚÜÑ', 'aeiouunAEIOUUN')), ${buscado}) > 0
+                 OR strpos(lower(sku), ${buscado}) > 0`
+          ).map((fila) => fila.id);
+    const where = { ...(consulta.activo === undefined ? {} : { activo: consulta.activo }), ...(ids === undefined ? {} : { id: { in: [...ids] } }) };
+    const [total, filas] = await Promise.all([
+      this.prisma.producto.count({ where }),
+      this.prisma.producto.findMany({
+        where,
+        orderBy: [{ nombre: 'asc' }, { id: 'asc' }],
+        skip: (consulta.pagina - 1) * consulta.tamano,
+        take: consulta.tamano,
+        select: {
+          id: true,
+          sku: true,
+          nombre: true,
+          precioCop: true,
+          activo: true,
+          actualizado: true,
+          _count: { select: { fotos: true } },
+          fotos: { orderBy: [{ esPortada: 'desc' }, { orden: 'asc' }], take: 1, select: { claveArchivo: true } },
+        },
+      }),
+    ]);
+    const productos = filas.map((fila) => ({
+      id: fila.id,
+      sku: fila.sku,
+      nombre: fila.nombre,
+      precioCop: fila.precioCop,
+      activo: fila.activo,
+      totalFotos: fila._count.fotos,
+      claveFotoPortada: fila.fotos[0]?.claveArchivo ?? null,
+      actualizado: fila.actualizado,
+    }));
+    return { productos, total };
   }
 
   async editarProducto(

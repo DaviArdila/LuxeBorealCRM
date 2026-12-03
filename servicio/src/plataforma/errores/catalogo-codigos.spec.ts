@@ -64,3 +64,22 @@ describe('plataforma/errores — códigos de los mensajes fijos (Fase 11b, CFN2)
     expect(entrada?.title.length).toBeGreaterThan(0);
   });
 });
+
+describe('plataforma/errores — códigos de productos y fotos (Fase 13a)', () => {
+  it.each([
+    ['producto-no-encontrado', 404],
+    ['sku-duplicado', 409],
+    ['producto-invalido', 422],
+    ['producto-modificado', 409],
+    ['producto-sin-fotos', 409],
+    ['limite-fotos', 409],
+    ['archivo-muy-grande', 413],
+    ['foto-invalida', 422],
+    ['orden-fotos-invalido', 422],
+  ] as const)('%s responde %i', (codigo, status) => {
+    const entrada = (CATALOGO_CODIGOS as Readonly<Record<string, { status: number; title: string }>>)[codigo];
+
+    expect(entrada?.status).toBe(status);
+    expect(entrada?.title.length).toBeGreaterThan(0);
+  });
+});
