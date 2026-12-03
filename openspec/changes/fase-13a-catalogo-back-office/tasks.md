@@ -35,7 +35,7 @@ Cada rama sale de la anterior; el PR de cada una apunta a la anterior (`stacked-
 - [x] **T3 — Fotos (CAT19, CAT20, MED6).** `redimensionarFoto` pasa a `medios` y el importador la importa de allí;
   `SubirFoto` y `GestionarFotos` con D5. RED: integración contra MinIO (subir, portada, límite, ángulo, borrar y objeto
   borrado). Ruta: inline.
-- [ ] **T4 — API de productos y fotos (CAT21, CAT22).** Controladores `productos` y `fotos`, esquemas Zod,
+- [x] **T4 — API de productos y fotos (CAT21, CAT22).** Controladores `productos` y `fotos`, esquemas Zod,
   `FileInterceptor` (D4), listado paginado con búsqueda sin tildes, roles (`admin`, `asesor` en lectura) y contrato
   regenerado (`contrato:generar`, `contrato:deriva`, `contrato:lint`, `contrato:diff`). RED: e2e de CAT21 y CAT22 y de los
   errores RFC 9457 de CAT16, CAT17, CAT19 y CAT20 (incluido `413`). Ruta: inline.
@@ -72,3 +72,10 @@ Cada rama sale de la anterior; el PR de cada una apunta a la anterior (`stacked-
   la subida simultánea con 5 fotos). `redimensionarFoto` pasó a `medios` sin cambiar los tests MED6 del importador. Batería: lint,
   typecheck, fronteras, `npm test` (1843) y `test:integracion` (534) en verde. Desviaciones: no había generador de UUID v7 en el
   código, así que `generar-uuid-v7.ts` lo arma con la hora del `Clock`; el tope de 10 MB y el multipart son de T4.
+- **T4** (`69f7e1f`). RED: `catalogo-productos.e2e-spec.ts` (26 tests e2e con la app completa y sesiones reales de admin y asesor) se
+  escribió con el código ya presente y se comprobó con mutaciones (sin el filtro del 413, sin `.strict()`, roles cambiados:
+  fallan 4 de 26). GREEN: 26/26 (CAT16, CAT17, CAT19, CAT20, CAT21 y CAT22 con sus errores RFC 9457). Batería: lint, typecheck,
+  fronteras, `npm test` (1852), `test:integracion` (534), `test:e2e` (148), `evals`, `contrato:deriva`, `contrato:lint` (0
+  errores) y `contrato:diff` (sin cambios incompatibles). Desviaciones: nueve códigos nuevos en `catalogo-codigos.ts` (los ocho
+  de la spec y `orden-fotos-invalido`); el `@Body` de la subida no lleva esquema de zod porque taparía el multipart del
+  contrato, así que `angulo` se valida con `safeParse`; el e2e usa el almacenamiento en memoria.
