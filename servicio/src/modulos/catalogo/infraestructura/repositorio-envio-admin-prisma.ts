@@ -1,10 +1,16 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../../../plataforma/prisma/index.js';
-import { ordenarTarifas, type TarifaAdmin } from '../dominio/tarifa-admin.js';
+import { ordenarTarifas, ordenarZonas, type TarifaAdmin, type ZonaAdmin } from '../dominio/tarifa-admin.js';
 import type { DatosTarifa } from '../dominio/validar-tarifa.js';
-import type { RepositorioEnvioAdmin, ResultadoEscrituraTarifa, ValidadorTarifa } from '../puertos/repositorio-envio-admin.js';
+import type { DatosZona, RepositorioEnvioAdmin, ResultadoEscrituraTarifa, ValidadorTarifa } from '../puertos/repositorio-envio-admin.js';
 
+const CODIGO_UNICO_VIOLADO = 'P2002';
 const PATRON_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** Duck-typing del código de Prisma, como el repositorio de productos. */
+function esErrorDePrisma(error: unknown, codigo: string): boolean {
+  return typeof error === 'object' && error !== null && 'code' in error && (error as { readonly code?: unknown }).code === codigo;
+}
 
 type Transaccion = Parameters<Parameters<PrismaService['$transaction']>[0]>[0];
 
@@ -38,13 +44,29 @@ function aTarifaAdmin(fila: FilaTarifa): TarifaAdmin {
   };
 }
 
+interface FilaZona {
+  readonly id: string;
+  readonly motivo: string | null;
+  readonly departamento: { readonly id: string; readonly nombre: string };
+  readonly ciudad: { readonly id: string; readonly nombre: string } | null;
+}
+
+function aZonaAdmin(fila: FilaZona): ZonaAdmin {
+  return {
+    id: fila.id,
+    departamento: { id: fila.departamento.id, nombre: fila.departamento.nombre },
+    ciudad: fila.ciudad === null ? null : { id: fila.ciudad.id, nombre: fila.ciudad.nombre },
+    motivo: fila.motivo,
+  };
+}
+
 /** Clave del cerrojo de un destino: un valor fijo para lo vacío, así la nacional tiene el suyo (D2). */
 function claveDestino(departamentoId: string | null, ciudadId: string | null): string {
   return `tarifa:${departamentoId ?? '-'}:${ciudadId ?? '-'}`;
 }
 
 /**
- * Adaptador Prisma de {@link RepositorioEnvioAdmin} sobre `tarifa_estimada` (CAT24). Crear y reemplazar corren en una
+ * Adaptador Prisma de {@link RepositorioEnvioAdmin} sobre `tarifa_estimada` y `zona_sin_cobertura` (CAT24, CAT25). Crear y reemplazar corren en una
  * transacción que toma primero `pg_advisory_xact_lock` del destino, después lee sus franjas, valida y escribe (D2): dos
  * escrituras del mismo destino se ordenan y las de destinos distintos no se bloquean. Nunca escribe textos en logs (R14).
  */
@@ -95,6 +117,26 @@ export class RepositorioEnvioAdminPrisma implements RepositorioEnvioAdmin {
     return count > 0;
   }
 
+  async listarZonas(): Promise<readonly ZonaAdmin[]> {
+    const filas = await this.prisma.zonaSinCobertura.findMany({ include: { departamento: true, ciudad: true } });
+    return ordenarZonas(filas.map(aZonaAdmin));
+  }
+
+  async agregarZona(datos: DatosZona, ahora: Date): Promise<ZonaAdmin | 'duplicada'> {
+    try {
+      const fila = await this.prisma.zonaSinCobertura.create({ data: { ...datos, creado: ahora, actualizado: ahora }, include: { departamento: true, ciudad: true } });
+      return aZonaAdmin(fila);
+    } catch (error) {
+      if (esErrorDePrisma(error, CODIGO_UNICO_VIOLADO)) return 'duplicada';
+      throw error;
+    }
+  }
+
+  async quitarZona(id: string): Promise<boolean> {
+    if (!PATRON_UUID.test(id)) return false;
+    const { count } = await this.prisma.zonaSinCobertura.deleteMany({ where: { id } });
+    return count > 0;
+  }
 }
 
 /** Claves ordenadas y sin repetir: dos transacciones que cruzan destinos siempre las toman en el mismo orden. */

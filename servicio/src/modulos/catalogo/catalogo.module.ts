@@ -3,6 +3,7 @@ import { GeografiaModule } from '../geografia/index.js';
 import { MediosModule } from '../medios/index.js';
 import { PrismaModule } from '../../plataforma/prisma/index.js';
 import { RedisModule } from '../../plataforma/redis/index.js';
+import { AdministrarCobertura } from './aplicacion/administrar-cobertura.js';
 import { AdministrarTarifas } from './aplicacion/administrar-tarifas.js';
 import { BuscarProductos } from './aplicacion/buscar-productos.js';
 import { ConsultarProductosAdmin } from './aplicacion/consultar-productos-admin.js';
@@ -85,6 +86,7 @@ import { REPOSITORIO_PRODUCTO } from './puertos/repositorio-producto.js';
     GestionarFotos,
     ConsultarProductosAdmin,
     AdministrarTarifas,
+    AdministrarCobertura,
   ],
   exports: [
     ObtenerFichaProducto,

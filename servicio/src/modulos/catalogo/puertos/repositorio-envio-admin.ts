@@ -1,4 +1,4 @@
-import type { TarifaAdmin } from '../dominio/tarifa-admin.js';
+import type { TarifaAdmin, ZonaAdmin } from '../dominio/tarifa-admin.js';
 import type { DatosTarifa, ErrorTarifa, FranjaPeso } from '../dominio/validar-tarifa.js';
 
 /** Token de inyección del puerto {@link RepositorioEnvioAdmin} (Fase 13b). */
@@ -15,7 +15,14 @@ export type ResultadoEscrituraTarifa =
   | { readonly ok: false; readonly razon: 'inexistente' }
   | { readonly ok: false; readonly razon: 'invalida'; readonly errores: readonly ErrorTarifa[] };
 
-/** Escritura de `tarifa_estimada` desde el back office (CAT24). Los repositorios del bot (`RepositorioEnvio`) solo leen. */
+/** Datos de una zona sin cobertura: un departamento entero (`ciudadId` nulo) o una de sus ciudades. */
+export interface DatosZona {
+  readonly departamentoId: string;
+  readonly ciudadId: string | null;
+  readonly motivo: string | null;
+}
+
+/** Escritura de `tarifa_estimada` y `zona_sin_cobertura` desde el back office (CAT24, CAT25). Los repositorios del bot (`RepositorioEnvio`) solo leen. */
 export interface RepositorioEnvioAdmin {
   /** En el orden de CAT24. */
   listarTarifas(): Promise<readonly TarifaAdmin[]>;
@@ -24,4 +31,11 @@ export interface RepositorioEnvioAdmin {
   reemplazarTarifa(id: string, datos: DatosTarifa, validar: ValidadorTarifa, ahora: Date): Promise<ResultadoEscrituraTarifa>;
   /** `false` si no existía. */
   borrarTarifa(id: string): Promise<boolean>;
+
+  /** Ordenadas por departamento y ciudad (CAT25). */
+  listarZonas(): Promise<readonly ZonaAdmin[]>;
+  /** `'duplicada'` si el departamento y la ciudad (o su ausencia) ya están excluidos: la restricción única de la base decide, también entre dos altas simultáneas. */
+  agregarZona(datos: DatosZona, ahora: Date): Promise<ZonaAdmin | 'duplicada'>;
+  /** `false` si no existía. */
+  quitarZona(id: string): Promise<boolean>;
 }
