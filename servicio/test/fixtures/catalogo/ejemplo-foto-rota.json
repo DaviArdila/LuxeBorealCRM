@@ -1,0 +1,24 @@
+{
+  "productos": [
+    {
+      "sku": "SKU-EJ101",
+      "nombre": "Producto con foto rota",
+      "descripcionCorta": "Su única foto no existe en el servidor",
+      "descripcionLarga": "Producto activo en el archivo cuya foto no se puede descargar.",
+      "precioCop": 50000,
+      "activo": true,
+      "fotos": [{ "url": "http://127.0.0.1:18785/no-existe.jpg" }]
+    },
+    {
+      "sku": "SKU-EJ102",
+      "nombre": "Producto con foto buena",
+      "descripcionCorta": "Su foto sí se descarga",
+      "descripcionLarga": "Producto activo en el archivo cuya foto sí se descarga.",
+      "precioCop": 60000,
+      "activo": true,
+      "fotos": [{ "url": "http://127.0.0.1:18785/foto-1.jpg" }]
+    }
+  ],
+  "tarifas": [],
+  "zonas": []
+}

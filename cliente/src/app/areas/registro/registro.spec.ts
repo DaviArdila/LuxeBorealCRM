@@ -24,7 +24,7 @@ describe('D9 — El registro de áreas describe cada área con datos coherentes'
     }
   });
 
-  it('SHL15 — El área Bot (asistente) es solo de admin, carga sus rutas en diferido y enumera sus cinco entradas', async () => {
+  it('SHL15 — El área Bot (asistente) es solo de admin, carga sus rutas en diferido y enumera sus siete entradas', async () => {
     const asistente = REGISTRO_DE_AREAS.find((area) => area.id === 'asistente');
 
     expect(asistente?.roles).toEqual(['admin']);
@@ -36,17 +36,19 @@ describe('D9 — El registro de áreas describe cada área con datos coherentes'
       'Estilo del bot',
       'Horario',
       'Envíos',
+      'Tarifas',
+      'Cobertura',
       'Gasto del LLM',
     ]);
     expect(REGISTRO_DE_AREAS.map((area) => area.id)).toEqual(['inventario', 'asistente', 'configuracion']);
   });
 
-  it('SHL11 — El área Configuración es solo de admin, carga Horario, Envíos y Gasto del LLM en diferido y no tiene menú propio', async () => {
+  it('SHL11 — El área Configuración es solo de admin, carga Horario, Envíos, Tarifas, Cobertura y Gasto del LLM en diferido y no tiene menú propio', async () => {
     const configuracion = REGISTRO_DE_AREAS.find((area) => area.id === 'configuracion');
 
     expect(configuracion?.roles).toEqual(['admin']);
     const rutas = await configuracion!.rutas();
-    expect(rutas.map((ruta) => ruta.path)).toEqual(['', 'horario', 'envios', 'gasto-llm']);
+    expect(rutas.map((ruta) => ruta.path)).toEqual(['', 'horario', 'envios', 'tarifas', 'cobertura', 'gasto-llm']);
     expect(configuracion!.menu).toEqual([]);
   });
 

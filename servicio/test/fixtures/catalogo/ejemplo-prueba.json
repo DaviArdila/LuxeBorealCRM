@@ -1,0 +1,40 @@
+{
+  "productos": [
+    {
+      "sku": "SKU-EJ001",
+      "nombre": "Grifo de prueba",
+      "descripcionCorta": "Grifo de prueba con dos fotos",
+      "descripcionLarga": "Grifo de prueba para el comando catalogo:ejemplo.",
+      "precioCop": 120000,
+      "activo": true,
+      "pesoGramos": 900,
+      "fotos": [
+        { "url": "http://127.0.0.1:18785/foto-1.jpg", "angulo": "frente" },
+        { "url": "http://127.0.0.1:18785/foto-2.jpg", "angulo": "detalle" }
+      ]
+    },
+    {
+      "sku": "SKU-EJ002",
+      "nombre": "Sifón de prueba",
+      "descripcionCorta": "Sifón de prueba con una foto",
+      "descripcionLarga": "Sifón de prueba para el comando catalogo:ejemplo.",
+      "precioCop": 45000,
+      "activo": true,
+      "fotos": [{ "url": "http://127.0.0.1:18785/foto-3.jpg" }]
+    },
+    {
+      "sku": "SKU-EJ003",
+      "nombre": "Pieza inactiva",
+      "descripcionCorta": "Pieza que el archivo deja inactiva",
+      "descripcionLarga": "Producto sin fotos que el archivo marca inactivo.",
+      "precioCop": 30000,
+      "activo": false,
+      "fotos": []
+    }
+  ],
+  "tarifas": [
+    { "lugar": "Nacional", "departamentoId": null, "ciudadId": null, "pesoMinG": 0, "pesoMaxG": null, "rangoMinCop": 18000, "rangoMaxCop": 28000, "diasMin": 3, "diasMax": 7, "contraentregaDisponible": true },
+    { "lugar": "Antioquia / Medellín", "departamentoId": "05", "ciudadId": "05001", "pesoMinG": 0, "pesoMaxG": 5000, "rangoMinCop": 9000, "rangoMaxCop": 13000, "diasMin": 1, "diasMax": 2, "contraentregaDisponible": true }
+  ],
+  "zonas": [{ "lugar": "Amazonas", "departamentoId": "91", "ciudadId": null, "motivo": "Sin cobertura de transportadora" }]
+}

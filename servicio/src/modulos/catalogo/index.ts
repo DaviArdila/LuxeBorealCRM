@@ -16,6 +16,8 @@
  * `scripts/` tendría que importar una ruta interna del módulo para lograrlo.
  */
 export { CatalogoModule } from './catalogo.module.js';
+export { AdministrarCobertura } from './aplicacion/administrar-cobertura.js';
+export { AdministrarTarifas } from './aplicacion/administrar-tarifas.js';
 export { BuscarProductos } from './aplicacion/buscar-productos.js';
 export { CotizarEnvio } from './aplicacion/cotizar-envio.js';
 export {
@@ -23,7 +25,10 @@ export {
   type OpcionesImportacion,
   type ReporteImportacion,
 } from './aplicacion/importar-catalogo.js';
+export { CrearProducto } from './aplicacion/crear-producto.js';
+export { EditarProducto } from './aplicacion/editar-producto.js';
 export { InvalidarCacheCatalogo } from './aplicacion/invalidar-cache-catalogo.js';
+export { SubirFoto } from './aplicacion/subir-foto.js';
 export { ListarProductosActivos } from './aplicacion/listar-productos-activos.js';
 export { ObtenerCatalogoCompacto } from './aplicacion/obtener-catalogo-compacto.js';
 export { ObtenerFotosProducto } from './aplicacion/obtener-fotos-producto.js';

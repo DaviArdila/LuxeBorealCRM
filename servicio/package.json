@@ -42,6 +42,7 @@
     "flujos": "npm run herramienta -- scripts/cli.ts flujos",
     "semilla:geografia": "npm run herramienta -- scripts/cli.ts semilla:geografia",
     "catalogo:importar": "npm run herramienta -- scripts/cli.ts catalogo:importar",
+    "catalogo:ejemplo": "npm run herramienta -- scripts/cli.ts catalogo:ejemplo",
     "changelog": "git-cliff --config ../cliff.toml --repository .. --output ../CHANGELOG.md",
     "ci:hook": "npm run lint && npm run typecheck && npm test && npm run contrato:deriva && npm run secretos && npm run commits",
     "ci": "npm run prisma:generar && npm run ci:hook && npm run secretos:historial && npm run fronteras && npm run test:cobertura && npm run test:e2e && npm run evals && npm run contrato:lint && npm run contrato:diff && npm run auditoria && npm run flujos"
