@@ -26,6 +26,7 @@
  */
 
 import { ANGULOS_FOTO, esAnguloFoto, type AnguloFoto } from './angulo-foto.js';
+import { validarProducto } from './validar-producto.js';
 import { resolverLugar, type CatalogoLugares } from './resolver-lugar.js';
 
 export type NombrePestana = 'productos' | 'tarifas' | 'cobertura' | 'parametros' | 'excepciones_horario';
@@ -110,9 +111,7 @@ export interface ResultadoValidacionCatalogo {
   readonly datos: DatosCatalogoValidado | null;
 }
 
-/** Límites de listas interactivas de WhatsApp (IMP3), portados sin cambio del prototipo. */
-const MAX_NOMBRE = 24;
-const MAX_DESCRIPCION_CORTA = 72;
+/** Límite de fotos por producto (IMP3); los de nombre y descripción viven en `validar-producto.ts` (CAT15). */
 const MAX_FOTOS = 6;
 
 const VALORES_SI = new Set(['si', 'sí', 's', 'true', '1', 'x', 'yes']);
@@ -239,39 +238,50 @@ function validarProductos(filas: readonly FilaCruda[], errores: ErrorValidacionF
     const numeroFila = indice + 1;
 
     const sku = (filaCruda.sku ?? '').trim().toUpperCase();
-    if (sku === '') {
-      err(errores, 'productos', numeroFila, 'sku', 'el SKU está vacío');
-    } else if (!/^SKU-[A-Z0-9-]+$/.test(sku)) {
-      err(errores, 'productos', numeroFila, 'sku', `"${sku}" debe tener la forma SKU-XXXX (letras, números y guiones)`);
-    } else if (skusVistos.has(sku)) {
-      err(errores, 'productos', numeroFila, 'sku', `repetido (ya aparece en la fila ${skusVistos.get(sku)})`);
-    } else {
-      skusVistos.set(sku, numeroFila);
-    }
-
-    const nombre = (filaCruda.nombre ?? '').trim();
-    if (nombre === '') {
-      err(errores, 'productos', numeroFila, 'nombre', 'el nombre está vacío');
-    } else if (nombre.length > MAX_NOMBRE) {
-      err(errores, 'productos', numeroFila, 'nombre', `${nombre.length} caracteres, máximo ${MAX_NOMBRE}`);
-    }
-
-    const descripcionCorta = (filaCruda.descripcion_corta ?? '').trim();
-    if (descripcionCorta === '') {
-      err(errores, 'productos', numeroFila, 'descripcion_corta', 'la descripción corta está vacía');
-    } else if (descripcionCorta.length > MAX_DESCRIPCION_CORTA) {
-      err(errores, 'productos', numeroFila, 'descripcion_corta', `${descripcionCorta.length} caracteres, máximo ${MAX_DESCRIPCION_CORTA}`);
-    }
-
-    const descripcionLarga = (filaCruda.descripcion_larga ?? '').trim();
-    if (descripcionLarga === '') {
-      err(errores, 'productos', numeroFila, 'descripcion_larga', 'la descripción larga está vacía');
-    }
-
     const precioCop = aEnteroCop(filaCruda.precio_cop ?? '');
-    if (precioCop === null || precioCop <= 0) {
-      err(errores, 'productos', numeroFila, 'precio_cop', `"${filaCruda.precio_cop ?? ''}" debe ser un entero en pesos mayor que 0`);
+    // Los errores de lectura de las medidas se informan al final de la fila, como siempre.
+    const erroresMedidas: ErrorValidacionFila[] = [];
+    const pesoGramos = leerEnteroOpcionalConError(erroresMedidas, 'productos', numeroFila, 'peso_gramos', filaCruda.peso_gramos);
+    const largoMm = leerEnteroOpcionalConError(erroresMedidas, 'productos', numeroFila, 'largo_mm', filaCruda.largo_mm);
+    const anchoMm = leerEnteroOpcionalConError(erroresMedidas, 'productos', numeroFila, 'ancho_mm', filaCruda.ancho_mm);
+    const altoMm = leerEnteroOpcionalConError(erroresMedidas, 'productos', numeroFila, 'alto_mm', filaCruda.alto_mm);
+
+    // Las reglas del producto viven en `validarProducto` (CAT15, D2); aquí solo se les pone fila y columna de la hoja.
+    const validacion = validarProducto({
+      sku,
+      nombre: filaCruda.nombre ?? '',
+      descripcionCorta: filaCruda.descripcion_corta ?? '',
+      descripcionLarga: filaCruda.descripcion_larga ?? '',
+      precioCop: precioCop ?? 0,
+      pesoGramos,
+      largoMm,
+      anchoMm,
+      altoMm,
+    });
+    const erroresProducto = validacion.valido ? [] : validacion.errores;
+    if (sku !== '' && !erroresProducto.some((e) => e.campo === 'sku')) {
+      if (skusVistos.has(sku)) {
+        err(errores, 'productos', numeroFila, 'sku', `repetido (ya aparece en la fila ${skusVistos.get(sku)})`);
+      } else {
+        skusVistos.set(sku, numeroFila);
+      }
     }
+    for (const { campo, problema } of erroresProducto) {
+      if (campo === 'sku') {
+        err(errores, 'productos', numeroFila, 'sku', sku === '' ? problema : `"${sku}" ${problema}`);
+      } else if (campo === 'nombre') {
+        err(errores, 'productos', numeroFila, 'nombre', problema);
+      } else if (campo === 'descripcionCorta') {
+        err(errores, 'productos', numeroFila, 'descripcion_corta', problema);
+      } else if (campo === 'descripcionLarga') {
+        err(errores, 'productos', numeroFila, 'descripcion_larga', problema);
+      } else if (campo === 'precioCop') {
+        err(errores, 'productos', numeroFila, 'precio_cop', `"${filaCruda.precio_cop ?? ''}" ${problema}`);
+      }
+    }
+    const nombre = (filaCruda.nombre ?? '').trim();
+    const descripcionCorta = (filaCruda.descripcion_corta ?? '').trim();
+    const descripcionLarga = (filaCruda.descripcion_larga ?? '').trim();
 
     const activo = aBooleano(filaCruda.activo ?? '', true) ?? true;
 
@@ -290,10 +300,7 @@ function validarProductos(filas: readonly FilaCruda[], errores: ErrorValidacionF
       }
     }
 
-    const pesoGramos = leerEnteroOpcionalConError(errores, 'productos', numeroFila, 'peso_gramos', filaCruda.peso_gramos);
-    const largoMm = leerEnteroOpcionalConError(errores, 'productos', numeroFila, 'largo_mm', filaCruda.largo_mm);
-    const anchoMm = leerEnteroOpcionalConError(errores, 'productos', numeroFila, 'ancho_mm', filaCruda.ancho_mm);
-    const altoMm = leerEnteroOpcionalConError(errores, 'productos', numeroFila, 'alto_mm', filaCruda.alto_mm);
+    errores.push(...erroresMedidas);
 
     productos.push({
       sku,

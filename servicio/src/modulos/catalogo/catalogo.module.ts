@@ -5,6 +5,7 @@ import { PrismaModule } from '../../plataforma/prisma/index.js';
 import { RedisModule } from '../../plataforma/redis/index.js';
 import { BuscarProductos } from './aplicacion/buscar-productos.js';
 import { CotizarEnvio } from './aplicacion/cotizar-envio.js';
+import { CrearProducto } from './aplicacion/crear-producto.js';
 import { ImportarCatalogo } from './aplicacion/importar-catalogo.js';
 import { ListarProductosActivos } from './aplicacion/listar-productos-activos.js';
 import { ObtenerCatalogoCompacto } from './aplicacion/obtener-catalogo-compacto.js';
@@ -14,12 +15,14 @@ import { ObtenerNombreProducto } from './aplicacion/obtener-nombre-producto.js';
 import { ProcesarFotos } from './aplicacion/procesar-fotos.js';
 import { ResolverGeografiaImportacion } from './aplicacion/resolver-geografia-importacion.js';
 import { CacheCatalogoRedis } from './infraestructura/cache-catalogo-redis.js';
+import { RepositorioCatalogoAdminPrisma } from './infraestructura/repositorio-catalogo-admin-prisma.js';
 import { RepositorioEnvioPrisma } from './infraestructura/repositorio-envio-prisma.js';
 import { RepositorioImportacionPrisma } from './infraestructura/repositorio-importacion-prisma.js';
 import { RepositorioParametroCatalogoPrisma } from './infraestructura/repositorio-parametro-prisma.js';
 import { RepositorioProductoPrisma } from './infraestructura/repositorio-producto-prisma.js';
 import { InvalidarCacheCatalogo } from './aplicacion/invalidar-cache-catalogo.js';
 import { CACHE_CATALOGO } from './puertos/cache-catalogo.js';
+import { REPOSITORIO_CATALOGO_ADMIN } from './puertos/repositorio-catalogo-admin.js';
 import { REPOSITORIO_ENVIO } from './puertos/repositorio-envio.js';
 import { REPOSITORIO_IMPORTACION_CATALOGO } from './puertos/repositorio-importacion.js';
 import { REPOSITORIO_PARAMETRO_CATALOGO } from './puertos/repositorio-parametro.js';
@@ -52,6 +55,7 @@ import { REPOSITORIO_PRODUCTO } from './puertos/repositorio-producto.js';
     { provide: REPOSITORIO_ENVIO, useClass: RepositorioEnvioPrisma },
     { provide: REPOSITORIO_PARAMETRO_CATALOGO, useClass: RepositorioParametroCatalogoPrisma },
     { provide: REPOSITORIO_IMPORTACION_CATALOGO, useClass: RepositorioImportacionPrisma },
+    { provide: REPOSITORIO_CATALOGO_ADMIN, useClass: RepositorioCatalogoAdminPrisma },
     { provide: CACHE_CATALOGO, useClass: CacheCatalogoRedis },
     ObtenerFichaProducto,
     ObtenerNombreProducto,
@@ -64,6 +68,7 @@ import { REPOSITORIO_PRODUCTO } from './puertos/repositorio-producto.js';
     ProcesarFotos,
     ImportarCatalogo,
     InvalidarCacheCatalogo,
+    CrearProducto,
   ],
   exports: [
     ObtenerFichaProducto,

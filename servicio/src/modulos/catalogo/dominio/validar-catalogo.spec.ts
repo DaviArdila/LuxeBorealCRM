@@ -416,4 +416,13 @@ describe('catalogo/dominio/validar-catalogo', () => {
       expect(r.advertencias.some((a) => a.mensaje.includes('ya pasó'))).toBe(true);
     });
   });
+  describe('CAT15 — el importador usa la validación única de producto', () => {
+    it('CAT15 — El importador rechaza las mismas filas que antes', () => {
+      const r = validarCatalogoCompleto(crudo({ productos: [{ ...PRODUCTO_OK, nombre: 'x'.repeat(30) }] }), lugares(), HOY);
+
+      expect(r.valido).toBe(false);
+      expect(r.datos).toBeNull();
+      expect(r.errores).toEqual([{ pestana: 'productos', fila: 1, columna: 'nombre', mensaje: '30 caracteres, máximo 24' }]);
+    });
+  });
 });
