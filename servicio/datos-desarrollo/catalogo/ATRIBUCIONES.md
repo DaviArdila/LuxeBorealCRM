@@ -1,8 +1,8 @@
 # Atribuciones de las fotos de la semilla
 
-Las fotos de `productos.csv` son archivos de Wikimedia Commons con licencia libre (CC0, dominio
-público, CC BY o CC BY-SA), elegidos por su licencia declarada en Commons el 2026-09-30. El importador
-las descarga desde el enlace de la columna `fotos` y las guarda redimensionadas en MinIO; no se
+Las fotos de `ejemplo.json` son archivos de Wikimedia Commons con licencia libre (CC0, dominio
+público, CC BY o CC BY-SA), elegidos por su licencia declarada en Commons el 2026-09-30. `npm run catalogo:ejemplo`
+las descarga desde el enlace de cada foto y las guarda redimensionadas en MinIO; no se
 versionan en este repositorio. Las fotos ilustran el tipo de producto, no un modelo ni una marca.
 
 | SKU | Producto | Archivo de Commons | Autor | Licencia |

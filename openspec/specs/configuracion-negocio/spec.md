@@ -209,14 +209,12 @@ Fase que lo implementa: 12
 La tabla `parametro` MUST contener únicamente las claves del registro tipado de `configuracion`
 (`horario_atencion`, `recargo_contraentrega_pct`, `factor_volumetrico`, `llm_techo_mensual_usd`, `llm_estado_techo`) y las
 que otras fases declaren allí. Escribir una clave fuera del registro MUST rechazarse. Un valor guardado con el tipo
-equivocado MUST ignorarse con un aviso y regir el valor por defecto del módulo dueño (comportamiento de hoy). Tras esta
-fase, `parametro` MUST NOT contener claves `mensaje_*`, `aviso_*`, `politica_*` ni `prompt_estilo*`, y el importador MUST
-rechazar con un mensaje claro una fila de texto en `parametros.csv`.
+equivocado MUST ignorarse con un aviso y regir el valor por defecto del módulo dueño (comportamiento de hoy). `parametro`
+MUST NOT contener claves `mensaje_*`, `aviso_*`, `politica_*` ni `prompt_estilo*`.
 
-(Previously: el escenario del importador usaba la fila `mensaje_fuera_cobertura`, que desde la Fase 12d es un caso de uso y no
-una clave del sistema.)
+(Previously: además, el importador rechazaba una fila de texto en `parametros.csv`; el importador se retiró en la 13b.)
 
-Fase que lo implementa: 12; 12d (ejemplo del escenario del importador)
+Fase que lo implementa: 12; 12d; 13b (sin importador)
 
 #### Scenario: Escribir una clave fuera del registro se rechaza
 
@@ -235,9 +233,3 @@ Fase que lo implementa: 12; 12d (ejemplo del escenario del importador)
 - Dado una base con la fase aplicada y la semilla corrida,
 - Cuando se consulta `parametro`,
 - Entonces ninguna clave empieza con `mensaje_`, `aviso_`, `politica_` ni `prompt_estilo`.
-
-#### Scenario: El importador rechaza una clave de texto
-
-- Dado un `parametros.csv` con una fila `politica_devoluciones`,
-- Cuando se corre `npm run catalogo:importar`,
-- Entonces termina con error que nombra la fila, indica que los textos se editan en Casos de uso, y no escribe nada (todo o nada).

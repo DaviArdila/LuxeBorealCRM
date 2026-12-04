@@ -1,6 +1,5 @@
 /**
- * Validación única de una tarifa de envío (CAT23, design.md D1): la usa el caso de uso `AdministrarTarifas` y, mientras
- * exista, el importador (que reutiliza `seSolapan`). Pura: recibe la tarifa tipada, las franjas ya guardadas para su
+ * Validación única de una tarifa de envío (CAT23, design.md D1): la usa el caso de uso `AdministrarTarifas`. Pura: recibe la tarifa tipada, las franjas ya guardadas para su
  * mismo destino (sin la propia al editar) y lo que el caso de uso comprobó contra la geografía. El motivo nombra la regla
  * rota y nunca copia un valor recibido (R14).
  */

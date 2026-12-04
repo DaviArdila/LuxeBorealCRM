@@ -234,7 +234,7 @@ describe('SHL13 — Pantalla «Productos»', () => {
     expect(el.textContent).not.toContain('catalogo:importar');
   });
 
-  it('SHL13 — La lista muestra precio en pesos, fotos y estado, y el admin ve el aviso del importador', async () => {
+  it('SHL13 — La lista muestra precio en pesos, fotos y estado, y el admin no ve ningún aviso del importador', async () => {
     const { el } = await abrir(ADMIN, [resumen({ activo: true, totalFotos: 3, urlPortada: '/medios/p1.jpg' })]);
 
     const fila = el.querySelector('[data-producto="p1"]')!;
@@ -243,6 +243,7 @@ describe('SHL13 — Pantalla «Productos»', () => {
     expect(fila.textContent).toContain('3');
     expect(fila.textContent).toContain('Activo');
     expect(fila.querySelector('img')!.getAttribute('src')).toBe('/medios/p1.jpg');
-    expect(el.textContent).toContain('no corras `catalogo:importar`');
+    expect(el.textContent).not.toContain('catalogo:importar');
+    expect(el.querySelector('[data-aviso-importador]')).toBeNull();
   });
 });

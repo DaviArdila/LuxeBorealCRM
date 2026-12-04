@@ -21,8 +21,8 @@ export interface ObjetoAlmacenado {
 /**
  * Puerto de almacenamiento de objetos (D3, MED1, MED10). Las operaciones trabajan sobre una **clave
  * de objeto**, nunca sobre una ruta de filesystem (ADR-0012 corrige A14 del prototipo, que guardaba
- * las fotos en disco local): `foto.clave_archivo` y `producto.clave_collage` son claves de objeto
- * válidas sin importar en qué máquina corrió el importador.
+ * las fotos en disco local): `foto.clave_archivo` es una clave de objeto
+ * válida sin importar en qué máquina se subió.
  */
 export interface Almacenamiento {
   /** Sube `contenido` bajo `clave`, sobrescribiendo cualquier objeto previo con esa misma clave. */

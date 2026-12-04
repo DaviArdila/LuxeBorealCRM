@@ -231,6 +231,7 @@ Fases 00a, 00b y 01:
 | `npm run prisma:migrar` | `prisma migrate dev`: crea y aplica una migración nueva a partir de `prisma/schema.prisma` (desarrollo) |
 | `npm run prisma:aplicar` | `prisma migrate deploy`: aplica las migraciones pendientes sin generar una nueva (CI, producción) |
 | `npm run semilla:geografia` | Siembra `departamento`/`ciudad` desde `prisma/datos/divipola.json` (catálogo DANE); idempotente |
+| `npm run catalogo:ejemplo` | Carga el catálogo de ejemplo (`datos-desarrollo/catalogo/ejemplo.json`: productos con fotos, tarifas y zonas sin cobertura) con los casos de uso de la API; se niega si ya hay productos o en producción |
 | `npm run lint` | ESLint (flat config) sobre todo el servicio |
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run fronteras` | `dependency-cruiser` sobre `src/` y `scripts/` con las reglas de fronteras |

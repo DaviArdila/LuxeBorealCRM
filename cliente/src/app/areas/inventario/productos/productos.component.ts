@@ -25,7 +25,6 @@ const RETARDO_BUSQUEDA_MS = 300;
 const AYUDA =
   'Aquí se administran los productos que el bot ofrece. Un producto nuevo queda inactivo: para activarlo necesita al menos una foto. ' +
   'El bot solo ve los productos activos.';
-const AVISO_IMPORTADOR = 'Desde ahora los productos se administran aquí; no corras `catalogo:importar`.';
 
 /** Textos del paginador en español: el de Material viene en inglés. */
 function paginadorEnEspanol(): MatPaginatorIntl {
@@ -117,9 +116,6 @@ function motivosPorCampo(detalle: string | undefined): Record<string, string> {
       }
     </app-cabecera-pagina>
 
-    @if (esAdmin()) {
-      <app-aviso tipo="advertencia" data-aviso-importador>{{ avisoImportador }}</app-aviso>
-    }
 
     <div class="barra luxe-filtros">
       <mat-form-field appearance="outline" subscriptSizing="dynamic" class="buscador">
@@ -368,7 +364,6 @@ function motivosPorCampo(detalle: string | undefined): Record<string, string> {
 })
 export class ProductosComponent {
   protected readonly ayuda = AYUDA;
-  protected readonly avisoImportador = AVISO_IMPORTADOR;
   protected readonly tamano = TAMANO_DE_PAGINA;
   protected readonly camposDeMedida = ['pesoGramos', 'largoMm', 'anchoMm', 'altoMm'] as const;
   protected readonly servicio = inject(ProductosServicio);

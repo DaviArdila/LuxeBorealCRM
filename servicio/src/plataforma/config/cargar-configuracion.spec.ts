@@ -197,7 +197,7 @@ describe('cargarConfiguracion', () => {
     });
   });
 
-  describe('Variables MINIO_*/CATALOGO_SHEET_ID (T5 de fase-03-importador-medios, D3)', () => {
+  describe('Variables MINIO_* (T5 de fase-03-importador-medios, D3)', () => {
     it('usa los valores de desarrollo por defecto cuando ninguna variable MINIO_* viene', () => {
       const configuracion = cargarConfiguracion(fuenteValida);
 
@@ -208,7 +208,6 @@ describe('cargarConfiguracion', () => {
       expect(configuracion.MINIO_SECRET_KEY).toBe('luxeclave');
       expect(configuracion.MINIO_BUCKET).toBe('luxeboreal-medios');
       expect(configuracion.MINIO_URL_PUBLICA).toBeUndefined();
-      expect(configuracion.CATALOGO_SHEET_ID).toBeUndefined();
     });
 
     it('acepta MINIO_SSL="true" y lo convierte a boolean', () => {
@@ -254,11 +253,6 @@ describe('cargarConfiguracion', () => {
       expect(configuracion.MINIO_URL_PUBLICA).toBe('https://medios.luxeboreal.com');
     });
 
-    it('acepta CATALOGO_SHEET_ID cuando viene, sin transformarlo', () => {
-      const configuracion = cargarConfiguracion({ ...fuenteValida, CATALOGO_SHEET_ID: 'abc123' });
-
-      expect(configuracion.CATALOGO_SHEET_ID).toBe('abc123');
-    });
   });
 
   describe('Variables CHATWOOT_* (fase-04-canal-chatwoot, T3, D2/D3/D12)', () => {
@@ -1063,18 +1057,6 @@ describe('cargarConfiguracion', () => {
       expect(cargarConfiguracion({ ...fuenteValida, AGENTE_SESION_TTL_H: '720' }).AGENTE_SESION_TTL_H).toBe(720);
     });
   });
-  describe('Variable CATALOGO_GENERAR_COLLAGE (fase-08b, IMP15)', () => {
-    it('IMP15 — por defecto el collage está apagado y acepta true o false', () => {
-      expect(cargarConfiguracion(fuenteValida).CATALOGO_GENERAR_COLLAGE).toBe(false);
-      expect(cargarConfiguracion({ ...fuenteValida, CATALOGO_GENERAR_COLLAGE: 'true' }).CATALOGO_GENERAR_COLLAGE).toBe(true);
-      expect(cargarConfiguracion({ ...fuenteValida, CATALOGO_GENERAR_COLLAGE: 'false' }).CATALOGO_GENERAR_COLLAGE).toBe(false);
-    });
-
-    it('rechaza un valor que no sea true o false', () => {
-      expect(() => cargarConfiguracion({ ...fuenteValida, CATALOGO_GENERAR_COLLAGE: 'si' })).toThrow(ConfiguracionInvalidaError);
-    });
-  });
-
   describe('Variables AGENTE_MAX_VUELTAS/AGENTE_HISTORIAL_TURNOS/AGENTE_FOTOS_INDIVIDUALES_MAX (fase-07b, D10)', () => {
     function nombresRechazados(fuente: Readonly<Record<string, string | undefined>>): readonly string[] {
       try {

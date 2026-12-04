@@ -23,7 +23,6 @@ function configuracionDePrueba(parcial: Partial<Configuracion> = {}): Configurac
     MINIO_SECRET_KEY: 'luxeclave',
     MINIO_BUCKET: 'luxeboreal-medios',
     MINIO_URL_PUBLICA: undefined,
-    CATALOGO_SHEET_ID: undefined,
     CHATWOOT_URL: 'http://chatwoot.local',
     CHATWOOT_ACCOUNT_ID: 7,
     CHATWOOT_BOT_TOKEN: 'token-secreto-de-prueba',
